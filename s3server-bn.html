@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="bn" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>XAMPP Multi-PHP FastCGI গাইড — Windows-এ PHP 7.4 ও 8.5</title>
+  <meta name="title" content="XAMPP Multi-PHP FastCGI গাইড — Windows-এ PHP 7.4 ও 8.5">
+  <meta name="description" content="Windows XAMPP-এ PHP 7.4 ও PHP 8.5 পাশাপাশি ইনস্টল, Apache mod_proxy_fcgi কনফিগার, FastCGI নিরাপদে চালানো এবং virtual host যাচাইয়ের ধাপে ধাপে developer guide।">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <!-- Replace local .cot canonical and OG URLs with final public URLs before publication. -->
+  <link rel="canonical" href="http://s3s85.cot/s3server-bn.html">
+  <link rel="alternate" hreflang="en" href="http://s3s85.cot/s3server-en.html">
+  <link rel="alternate" hreflang="bn-BD" href="http://s3s85.cot/s3server-bn.html">
+  <link rel="alternate" hreflang="x-default" href="http://s3s85.cot/s3server-en.html">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:site_name" content="CGS3 AI | Speedlink3 AI Technologies">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://s3s85.cot/s3server-bn.html">
+  <meta property="og:title" content="XAMPP Multi-PHP FastCGI Setup — সম্পূর্ণ Developer Guide">
+  <meta property="og:description" content="Windows XAMPP-এ PHP 7.4 ও PHP 8.5 FastCGI চালানোর পূর্ণাঙ্গ ব্যবহারিক বাংলা নির্দেশিকা—Apache vhost, নিরাপদ start/stop script, CLI test এবং troubleshooting-সহ।">
+  <meta property="og:image" content="http://s3s85.cot/assets/img/og-banner-1200x675.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="XAMPP Multi-PHP FastCGI Setup 2026 developer guide">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="http://s3s85.cot/s3server-bn.html">
+  <meta name="twitter:title" content="XAMPP Multi-PHP FastCGI Setup — সম্পূর্ণ Developer Guide">
+  <meta name="twitter:description" content="Windows XAMPP-এ PHP 7.4 ও PHP 8.5 FastCGI চালানোর পূর্ণাঙ্গ ব্যবহারিক বাংলা নির্দেশিকা—Apache vhost, নিরাপদ start/stop script, CLI test এবং troubleshooting-সহ।">
+  <meta name="twitter:image" content="http://s3s85.cot/assets/img/og-banner-1200x675.png">
+  <meta name="twitter:image:alt" content="XAMPP Multi-PHP FastCGI Setup 2026 developer guide">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-logo.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cgs3.speedlink3.net/#organization",
+      "name": "Speedlink3 AI Technologies",
+      "alternateName": "Speedlink3",
+      "url": "https://www.speedlink3.net/",
+      "logo": "https://cgs3.speedlink3.net/assets/images/cgs3-avatar.webp",
+      "sameAs": [
+        "https://github.com/Speedlink3",
+        "https://github.com/ChatGPT-GURU-Speedlink3-AI"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cgs3.speedlink3.net/#website",
+      "url": "https://cgs3.speedlink3.net/",
+      "name": "CGS3 AI",
+      "description": "Universal Community Portal for Open Collaboration and Verifiable Engineering",
+      "publisher": {
+        "@id": "https://cgs3.speedlink3.net/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "http://s3s85.cot/s3server-bn.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://s3s85.cot/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "XAMPP Multi-PHP FastCGI Setup 2026",
+          "item": "http://s3s85.cot/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ডেভেলপার গাইড — বাংলা",
+          "item": "http://s3s85.cot/s3server-bn.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "http://s3s85.cot/s3server-bn.html#article",
+      "headline": "Windows XAMPP-এ একাধিক PHP: Apache 2.4 + FastCGI — A থেকে Z",
+      "description": "Windows XAMPP-এ PHP 7.4 ও PHP 8.5 পাশাপাশি ইনস্টল, Apache mod_proxy_fcgi কনফিগার, FastCGI নিরাপদে চালানো এবং virtual host যাচাইয়ের ধাপে ধাপে developer guide।",
+      "url": "http://s3s85.cot/s3server-bn.html",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "bn-BD",
+      "isPartOf": {
+        "@id": "https://cgs3.speedlink3.net/#website"
+      },
+      "author": {
+        "@id": "https://cgs3.speedlink3.net/#organization"
+      },
+      "publisher": {
+        "@id": "https://cgs3.speedlink3.net/#organization"
+      },
+      "image": "http://s3s85.cot/assets/img/og-banner-1200x675.png"
+    }
+  ]
+}</script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <link rel="stylesheet" href="assets/css/project-doc.css">
+  <link rel="stylesheet" href="assets/css/guide-page.css">
+  <script src="assets/js/doc-nav.js" defer></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg cgs3-navbar guide-navbar">
+    <div class="container guide-nav">
+      <a class="cgs3-brand guide-brand" href="index.html" aria-label="XAMPP Multi-PHP tutorial portal">
+        <img src="assets/img/icon-logo.png" alt="XAMPP Multi-PHP FastCGI logo" width="42" height="42">
+        <span>XAMPP Multi-PHP</span>
+      </a>
+      <button class="cgs3-mobile-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#guideMobileNav" aria-controls="guideMobileNav" aria-label="নেভিগেশন মেনু খুলুন">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse d-none d-lg-flex" id="guideDesktopNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="index.html">টিউটোরিয়াল পোর্টাল</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="#guide-content">সূচিপত্র</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="s3server-en.html" hreflang="en">English</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link active" href="s3server-bn.html" hreflang="bn-BD" aria-current="page">বাংলা</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="s3server-bn.md" download>Markdown source</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="offcanvas offcanvas-end cgs3-offcanvas d-lg-none" tabindex="-1" id="guideMobileNav" aria-labelledby="guideMobileNavLabel">
+    <div class="cgs3-offcanvas-header">
+      <div class="d-flex align-items-center gap-2" id="guideMobileNavLabel">
+        <img src="assets/img/icon-logo.png" alt="" width="36" height="36" class="rounded">
+        <span class="fw-bold text-white fs-5">XAMPP Multi-PHP</span>
+      </div>
+      <button type="button" class="btn-close-cgs3" data-bs-dismiss="offcanvas" aria-label="নেভিগেশন বন্ধ করুন">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="cgs3-offcanvas-body">
+      <div class="cgs3-drawer-section-title">নেভিগেশন</div>
+      <a class="cgs3-drawer-link" href="index.html"><i data-lucide="home" aria-hidden="true"></i><span>টিউটোরিয়াল পোর্টাল</span></a>
+      <a class="cgs3-drawer-link" href="#guide-content"><i data-lucide="list" aria-hidden="true"></i><span>গাইডের সূচিপত্র</span></a>
+      <div class="cgs3-drawer-section-title mt-3">গাইড ও সোর্স</div>
+      <a class="cgs3-drawer-link" href="s3server-en.html" hreflang="en"><i data-lucide="book-open" aria-hidden="true"></i><span>English guide</span></a>
+      <a class="cgs3-drawer-link active" href="s3server-bn.html" hreflang="bn-BD" aria-current="page"><i data-lucide="languages" aria-hidden="true"></i><span>বাংলা গাইড</span></a>
+      <a class="cgs3-drawer-link" href="s3server-bn.md" download><i data-lucide="file-code" aria-hidden="true"></i><span>Markdown source</span></a>
+    </div>
+  </div>
+  <main>
+    <section class="guide-page-heading">
+      <div class="guide-container">
+        <nav class="cgs3-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">টিউটোরিয়াল পোর্টাল</a><span class="cgs3-breadcrumb-separator">/</span>
+          <span class="text-white">ডেভেলপার গাইড</span><span class="cgs3-breadcrumb-separator">/</span><span>বাংলা</span>
+        </nav>
+        <h1 class="hero-title">Windows XAMPP-এ একাধিক PHP: Apache 2.4 + FastCGI — A থেকে Z</h1>
+        <p class="hero-subtitle">Apache 2.4-এ PHP 7.4 ও PHP 8.5 পাশাপাশি চালানো, virtual host অনুযায়ী FastCGI routing এবং নিরাপদ automation-এর পূর্ণাঙ্গ Windows নির্দেশিকা।</p>
+        <div class="guide-meta"><span>Apache 2.4</span><span>PHP 7.4 · PHP 8.5</span><span>হালনাগাদ: ১৩ ডিসেম্বর ২০২৬</span></div>
+      </div>
+    </section>
+    <section class="guide-container guide-layout">
+      <div class="doc-layout">
+        <aside class="doc-sidebar guide-sidebar" id="guide-toc">
+          <div class="doc-sidebar-title">গাইডের অধ্যায়</div>
+          <ul class="doc-nav-list"><li class="doc-nav-item"><a class="guide-toc-link" href="#১-আগ-ন-র-পত-ত-ও-version-support-ব-ঝ-ন">১. আগে নিরাপত্তা ও version support বুঝুন</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#২-fastcgi-ত-ক-ন-অ-শ-ক-কর">২. FastCGI-তে কোন অংশ কী করে</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#বর-তম-ন-host-to-php-mapping">বর্তমান host-to-PHP mapping</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৩-xampp-download-ও-install">৩. XAMPP download ও install</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৪-php-7-4-ও-8-5-আল-দ-folder-এ-install">৪. PHP 7.4 ও 8.5 আলাদা folder-এ install</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৪-১-official-binary-স-গ-রহ">৪.১ Official binary সংগ্রহ</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৪-২-extract-কর-ন">৪.২ Extract করুন</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৪-৩-প-রত-ট-php-র-আল-দ-php-ini">৪.৩ প্রতিটি PHP-র আলাদা <code class="text-info">php.ini</code></a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৪-৪-extension-ও-ca-bundle">৪.৪ Extension ও CA bundle</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৪-৫-cli-দ-য়-php-ও-ini-য-চ-ই">৪.৫ CLI দিয়ে PHP ও ini যাচাই</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৫-apache-module-include-order-ও-local-name-resolution">৫. Apache module, include order ও local name resolution</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৫-১-proxy-module-য-চ-ই">৫.১ Proxy module যাচাই</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৫-২-windows-hosts-file">৫.২ Windows hosts file</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৬-htdocs-ও-takenolizer-app-এর-ব-ইর-dummy-project">৬. <code class="text-info">htdocs</code> ও <code class="text-info">takenolizer-app</code>-এর বাইরে dummy project</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৭-copy-paste-httpd-vhosts-conf">৭. Copy-paste <code class="text-info">httpd-vhosts.conf</code></a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৭-১-ক-ন-handler-এ-slash-ও-scriptfilename-আছ">৭.১ কেন handler-এ slash ও <code class="text-info">SCRIPT_FILENAME</code> আছে</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৭-২-বর-তম-ন-ব-স-তব-host-গ-ল-র-port">৭.২ বর্তমান বাস্তব host-গুলোর port</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#৭-৩-https-এর-optional-demo-vhost">৭.৩ HTTPS-এর optional demo vhost</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৮-phpmyadmin-ও-localhost">৮. phpMyAdmin ও <code class="text-info">localhost</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#৯-copy-paste-management-script-start-all-xampp-bat">৯. Copy-paste management script: <code class="text-info">start-all-xampp.bat</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#১০-copy-paste-safe-shutdown-stop-all-xampp-bat">১০. Copy-paste safe shutdown: <code class="text-info">stop-all-xampp.bat</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#১১-black-console-ছ-ড়-ই-চ-ল-ন-ও-windows-auto-start">১১. Black console ছাড়াই চালানো ও Windows auto-start</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#task-scheduler-এ-login-এর-সময়-auto-start">Task Scheduler-এ login-এর সময় auto-start</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#১২-start-port-php-version-ও-http-test">১২. Start, port, PHP version ও HTTP test</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#১২-১-syntax-ও-vhost-table">১২.১ Syntax ও vhost table</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#১২-২-port-listeners">১২.২ Port listeners</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#১২-৩-backend-port-দ-র-ত-পর-ক-ষ">১২.৩ Backend port দ্রুত পরীক্ষা</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#১২-৪-temporary-php-probe">১২.৪ Temporary PHP probe</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#১৩-error-হল-ধ-প-ধ-প-সম-ধ-ন">১৩. Error হলে ধাপে ধাপে সমাধান</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#ah00526-syntax-error"><code class="text-info">AH00526</code> / <code class="text-info">Syntax error</code></a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#503-service-unavailable-connection-refused-proxy-error"><code class="text-info">503 Service Unavailable</code>, <code class="text-info">Connection refused</code>, proxy error</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#no-input-file-specified"><code class="text-info">No input file specified</code></a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#সঠ-ক-php-version-নয়-default-php-দ-য়-page-চল">সঠিক PHP version নয় / default PHP দিয়ে page চলে</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#extension-warning-dll-missing">Extension warning / DLL missing</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#phpmyadmin-http-403">phpMyAdmin HTTP 403</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#httpd-exe--k-stop-বল-service-প-ওয়-য-য়ন"><code class="text-info">httpd.exe -k stop</code> বলে service পাওয়া যায়নি</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#১৪-htaccess-এর-জন-য-ন-য়ম">১৪. <code class="text-info">.htaccess</code>-এর জন্য নিয়ম</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#১৫-release-checklist">১৫. Release checklist</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#official-reference">Official reference</a></li></ul>
+        </aside>
+        <article class="doc-content guide-content" id="guide-content"><p>একই XAMPP Apache-এ আলাদা virtual host অনুযায়ী PHP 7.4, PHP 8.5 এবং XAMPP-এর নিজস্ব PHP চালানোর পূর্ণাঙ্গ Windows developer guide। এখানে XAMPP download/setup থেকে শুরু করে PHP ZIP install, <code class="text-info">php.ini</code>, Apache vhost, hosts file, FastCGI process, phpMyAdmin, hidden auto-start, safe shutdown, CLI diagnostics এবং সাধারণ 403/502/503 error সমাধান দেখানো হয়েছে।</p>
+<blockquote class="cgs3-callout guide-callout"><p><strong>পরীক্ষিত বাস্তব উদাহরণ:</strong> Windows, <code class="text-info">C:\xampp</code>, Apache 2.4.65, XAMPP-এর default PHP 8.5.12, PHP 7.4.33 FastCGI <code class="text-info">127.0.0.1:9074</code>, PHP 8.5.13 FastCGI <code class="text-info">127.0.0.1:9085</code>। বর্তমান কাজের config-এ <code class="text-info">takenolizer.local</code> PHP 8.5, <code class="text-info">s3test.cot</code> PHP 8.5, <code class="text-info">aibm.cot</code> PHP 7.4, <code class="text-info">s3s85.cot</code> PHP 8.5, <code class="text-info">s3s74.cot</code> PHP 7.4 এবং <code class="text-info">localhost/phpmyadmin</code> XAMPP-এর local phpMyAdmin ব্যবহার করে।</p></blockquote>
+<p>এই লেখাটি lab/development setup-এর জন্য। XAMPP production hosting-এর বিকল্প নয়।</p>
+<section class="guide-section" aria-labelledby="১-আগ-ন-র-পত-ত-ও-version-support-ব-ঝ-ন">
+<h2 id="১-আগ-ন-র-পত-ত-ও-version-support-ব-ঝ-ন">১. আগে নিরাপত্তা ও version support বুঝুন</h2>
+<ul class="mb-4"><li>PHP 7.4-এর শেষ release <code class="text-info">7.4.33</code>; এটি 28 November 2022 থেকে unsupported। শুধু পুরোনো application compatibility-এর জন্য রাখুন, loopback-এ সীমাবদ্ধ রাখুন এবং internet/LAN-এ publish করবেন না।</li><li>PHP 8.5 এখনও supported branch। 13 December 2026-এ PHP-এর official support table-এ 8.6-ও supported branch হিসেবে আছে; তবে এই guide-এ আপনার বর্তমান PHP 8.5.13 FastCGI setup-ই রাখা হয়েছে।</li><li>XAMPP download page-এর version সময়ের সঙ্গে বদলায়। Download করার দিন official page-এর version, checksum এবং bundled Apache/PHP মিলিয়ে নিন।</li><li>FastCGI port-গুলো <code class="text-info">127.0.0.1</code>-এ bind করুন—<code class="text-info">0.0.0.0</code> নয়। Apache proxy access open proxy করবেন না।</li><li><code class="text-info">C:\xampp</code>-কে internet-এ expose করবেন না। MySQL root password, phpMyAdmin access এবং Windows Firewall ঠিকমতো সীমাবদ্ধ না থাকলে ঝুঁকি তৈরি হয়।</li></ul>
+<p>Official support: <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">PHP supported versions</a>, <a href="https://www.php.net/eol.php" target="_blank" rel="noopener noreferrer">PHP end-of-life releases</a>, <a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">XAMPP security FAQ</a>.</p>
+</section>
+<section class="guide-section" aria-labelledby="২-fastcgi-ত-ক-ন-অ-শ-ক-কর">
+<h2 id="২-fastcgi-ত-ক-ন-অ-শ-ক-কর">২. FastCGI-তে কোন অংশ কী করে</h2>
+<div class="cgs3-table-wrapper"><table class="cgs3-table"><thead><tr><th scope="col">অংশ</th><th scope="col">কাজ</th><th scope="col">এই উদাহরণের মান</th></tr></thead><tbody><tr><td>Apache <code class="text-info">mod_proxy</code></td><td>proxy infrastructure</td><td>Apache 2.4</td></tr><tr><td>Apache <code class="text-info">mod_proxy_fcgi</code></td><td>PHP FastCGI-তে request পাঠায়</td><td><code class="text-info">mod_proxy_fcgi.so</code></td></tr><tr><td><code class="text-info">php-cgi.exe</code></td><td>PHP request চালায়; Apache নিজে এটি start করে না</td><td>PHP 7.4 / 8.5</td></tr><tr><td>PHP 7.4 listener</td><td>7.4 host-এর backend</td><td><code class="text-info">127.0.0.1:9074</code></td></tr><tr><td>PHP 8.5 listener</td><td>8.5 host-এর backend</td><td><code class="text-info">127.0.0.1:9085</code></td></tr><tr><td>XAMPP default PHP</td><td>FastCGI-তে না-যাওয়া XAMPP page/legacy PHP module</td><td><code class="text-info">C:\xampp\php</code></td></tr><tr><td>Local host mapping</td><td>browser-এর নামকে নিজের PC-তে পাঠায়</td><td>Windows <code class="text-info">hosts</code> file</td></tr></tbody></table></div>
+<p><code class="text-info">mod_proxy_fcgi</code> শুধু request forward করে; FastCGI process manager হিসেবে PHP process চালায় না। তাই start script বা অন্য process manager দিয়ে <code class="text-info">php-cgi.exe</code> listener আগে চালু রাখতে হবে। Apache-এর official <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html" target="_blank" rel="noopener noreferrer">mod_proxy_fcgi documentation</a> এই সীমাটি ব্যাখ্যা করে।</p>
+<h3 id="বর-তম-ন-host-to-php-mapping">বর্তমান host-to-PHP mapping</h3>
+<div class="cgs3-table-wrapper"><table class="cgs3-table"><thead><tr><th scope="col">Host</th><th scope="col">Protocol</th><th scope="col">PHP</th></tr></thead><tbody><tr><td><code class="text-info">takenolizer.local</code></td><td>HTTP এবং HTTPS</td><td>8.5.13</td></tr><tr><td><code class="text-info">s3test.cot</code>, <code class="text-info">www.s3test.cot</code></td><td>HTTP</td><td>8.5.13</td></tr><tr><td><code class="text-info">aibm.cot</code>, <code class="text-info">www.aibm.cot</code></td><td>HTTP</td><td>7.4.33</td></tr><tr><td><code class="text-info">s3s85.cot</code>, <code class="text-info">www.s3s85.cot</code></td><td>HTTP</td><td>8.5.13</td></tr><tr><td><code class="text-info">s3s74.cot</code>, <code class="text-info">www.s3s74.cot</code></td><td>HTTP</td><td>7.4.33</td></tr><tr><td><code class="text-info">localhost</code></td><td>HTTP</td><td>XAMPP default PHP; <code class="text-info">/phpmyadmin/</code> alias local-only</td></tr></tbody></table></div>
+</section>
+<section class="guide-section" aria-labelledby="৩-xampp-download-ও-install">
+<h2 id="৩-xampp-download-ও-install">৩. XAMPP download ও install</h2>
+<ol class="mb-4"><li><a href="https://www.apachefriends.org/download.html" target="_blank" rel="noopener noreferrer">Apache Friends official download page</a> থেকে Windows XAMPP installer অথবা archive নিন। XAMPP-এর official FAQ অনুযায়ী installer সহজতম; archive install করলে XAMPP-এর <code class="text-info">setup_xampp.bat</code> নির্দেশনা অনুসরণ করুন।</li><li>সম্ভব হলে default <code class="text-info">C:\xampp</code> path ব্যবহার করুন। Existing XAMPP থাকলে installer দিয়ে overwrite করবেন না—আগে database, application এবং config backup নিন।</li><li>Apache, XAMPP PHP, phpMyAdmin, MariaDB, XAMPP Control Panel install/চালুর পর Control Panel-এ port conflict দেখাচ্ছে কি না দেখুন।</li><li>XAMPP Control Panel-কে Administrator হিসেবে চালানো দরকার হতে পারে, বিশেষত service install বা system-protected config edit করার সময়।</li><li>এই guide-এ XAMPP Control Panel দিয়ে Apache/MySQL চালানো এবং custom script দিয়ে একই process আবার চালানো একসঙ্গে করবেন না। একটি পদ্ধতি বেছে নিন, না হলে duplicate process/port conflict হবে।</li></ol>
+<p>XAMPP-এর MySQL-compatible database বর্তমানে MariaDB হতে পারে। XAMPP FAQ-তে এ পরিবর্তনের কথা আছে; তাই executable-এর নাম <code class="text-info">mysqld.exe</code> হলেও product MariaDB হতে পারে।</p>
+<p>Official: <a href="https://www.apachefriends.org/download.html" target="_blank" rel="noopener noreferrer">XAMPP download</a>, <a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">XAMPP Windows FAQ</a>.</p>
+</section>
+<section class="guide-section" aria-labelledby="৪-php-7-4-ও-8-5-আল-দ-folder-এ-install">
+<h2 id="৪-php-7-4-ও-8-5-আল-দ-folder-এ-install">৪. PHP 7.4 ও 8.5 আলাদা folder-এ install</h2>
+<h3 id="৪-১-official-binary-স-গ-রহ">৪.১ Official binary সংগ্রহ</h3>
+<ul class="mb-4"><li>Latest PHP Windows build: <a href="https://windows.php.net/download/" target="_blank" rel="noopener noreferrer">PHP for Windows official downloads</a>.</li><li>পুরোনো release archive: <a href="https://windows.php.net/downloads/releases/archives/" target="_blank" rel="noopener noreferrer">PHP Windows release archives</a>.</li><li>Windows manual installation এবং build type: <a href="https://www.php.net/manual/en/install.windows.manual.php" target="_blank" rel="noopener noreferrer">PHP manual — Windows binaries</a>.</li></ul>
+<p>এই setup-এর PHP version:</p>
+<ul class="mb-4"><li>PHP 7.4: <code class="text-info">7.4.33</code>, archive filename সাধারণত <code class="text-info">php-7.4.33-Win32-vc15-x64.zip</code>।</li><li>PHP 8.5: tested workspace-এ <code class="text-info">8.5.13</code>, archive filename সাধারণত <code class="text-info">php-8.5.13-Win32-vs17-x64.zip</code>।</li></ul>
+<p>Archive নাম/উপলভ্যতা বদলাতে পারে; official archive page থেকেই version, x64, compiler/runtime এবং build type যাচাই করুন। PHP official manual অনুযায়ী PHP build-এর জন্য compatible Microsoft Visual C++ Redistributable লাগে; missing runtime DLL error হলে official <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/" target="_blank" rel="noopener noreferrer">Visual C++ Redistributable page</a> থেকে উপযুক্ত x64 runtime নিন।</p>
+<p><strong>TS বনাম NTS:</strong> PHP manual FastCGI-এর জন্য সাধারণত Non-Thread-Safe (NTS) build সুপারিশ করে; Thread-Safe (TS) ঐতিহাসিকভাবে Apache <code class="text-info">mod_php</code>-এর জন্য ব্যবহৃত হয়। তবে এই guide-এর বিদ্যমান <code class="text-info">C:\xampp\php74</code> এবং <code class="text-info">C:\xampp\php85</code> builds <code class="text-info">PHP_ZTS=1</code> থাকা সত্ত্বেও <code class="text-info">php-cgi.exe</code> FastCGI হিসেবে live probe-এ কাজ করেছে। নতুন binary বাছলে NTS সুপারিশ মেনে একই PHP version, architecture, compiler/runtime এবং matching extension DLL বাছুন। চলমান TS setup-এ শুধু build type অদলবদল করবেন না—প্রথমে সব extension ও host পরীক্ষা করুন।</p>
+<h3 id="৪-২-extract-কর-ন">৪.২ Extract করুন</h3>
+<p>ZIP-এর ভেতরের ফাইলগুলো সরাসরি নিচের আলাদা directory-তে extract করুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">C:\xampp\php74\
+C:\xampp\php85\
+</code></pre></div>
+<p>Folder-এর ভেতরে আরেকটি nested <code class="text-info">php-7.4.33\</code> / <code class="text-info">php-8.5.13\</code> directory যেন না থাকে। সঠিক path-এ <code class="text-info">php.exe</code>, <code class="text-info">php-cgi.exe</code>, <code class="text-info">php.ini-development</code>, <code class="text-info">php.ini-production</code> এবং <code class="text-info">ext\</code> থাকবে।</p>
+<p>PowerShell-এ folder ও writable temp/log directory বানাতে:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">New-Item -ItemType Directory -Force `
+  C:\xampp\php74\tmp, C:\xampp\php74\logs, `
+  C:\xampp\php85\tmp, C:\xampp\php85\logs, `
+  C:\xampp\tmp | Out-Null
+</code></pre></div>
+<h3 id="৪-৩-প-রত-ট-php-র-আল-দ-php-ini">৪.৩ প্রতিটি PHP-র আলাদা <code class="text-info">php.ini</code></h3>
+<p>প্রতিটি version-এর নিজের ini বানান। PHP 7.4-এর ini PHP 8.5-এর জন্য কপি করবেন না এবং default <code class="text-info">C:\xampp\php\php.ini</code>-কে অন্য version-এর active config ধরে নেবেন না।</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Copy-Item C:\xampp\php74\php.ini-development C:\xampp\php74\php.ini
+Copy-Item C:\xampp\php85\php.ini-development C:\xampp\php85\php.ini
+</code></pre></div>
+<p><code class="text-info">C:\xampp\php74\php.ini</code>-তে প্রয়োজন অনুযায়ী একবার করে active directive রাখুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">INI</span><pre><code class="language-ini">extension_dir = "C:\xampp\php74\ext"
+sys_temp_dir = "C:\xampp\php74\tmp"
+upload_tmp_dir = "C:\xampp\php74\tmp"
+error_log = "C:\xampp\php74\logs\php_error.log"
+session.save_path = "C:\xampp\php74\tmp"
+date.timezone = "Asia/Dhaka"
+max_execution_time = 600
+max_input_time = 600
+max_input_vars = 3000
+memory_limit = 256M
+post_max_size = 64M
+upload_max_filesize = 64M
+</code></pre></div>
+<p><code class="text-info">C:\xampp\php85\php.ini</code>-তে একই ধারণা, তবে সব path <code class="text-info">C:\xampp\php85\...</code> হবে। Limit-গুলো application-এর প্রয়োজন অনুযায়ী ঠিক করুন; বড় upload-এর জন্য <code class="text-info">post_max_size</code>-কে <code class="text-info">upload_max_filesize</code>-এর চেয়ে কিছুটা বড় রাখুন। উপরের মানগুলো এই workspace-এর PHP 7.4 সেটিংসের উদাহরণ—সব project-এর জন্য বাধ্যতামূলক নয়।</p>
+<h3 id="৪-৪-extension-ও-ca-bundle">৪.৪ Extension ও CA bundle</h3>
+<p><code class="text-info">ext\</code> directory-তে DLL আছে কি না যাচাই না করে extension enable করবেন না। PHP 7.4/8.5-এর extension name বা DLL name আলাদা হতে পারে; যেমন বর্তমান 7.4 config-এ <code class="text-info">gd2</code> এবং PHP 8.x config-এ <code class="text-info">gd</code> ব্যবহৃত হয়। Duplicate active <code class="text-info">extension=</code> লাইন warning দিতে পারে।</p>
+<p>সাধারণ database/web extension (আপনার app যা ব্যবহার করে সেগুলোই enable করুন):</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">INI</span><pre><code class="language-ini">extension=curl
+extension=fileinfo
+extension=mbstring
+extension=mysqli
+extension=openssl
+extension=pdo_mysql
+</code></pre></div>
+<p><code class="text-info">gd</code>/<code class="text-info">gd2</code>-এর ক্ষেত্রে ওই PHP version-এর shipped <code class="text-info">php.ini</code> এবং <code class="text-info">ext\</code>-এ থাকা DLL-এর নাম অনুসরণ করুন। <code class="text-info">zend_extension=opcache</code> একবার রাখুন, যদি ওই build-এ OpCache DLL থাকে।</p>
+<p>HTTPS certificate verification-এর জন্য CA bundle লাগলে curl-এর official bundle ব্যবহার করুন—curl homepage HTML-কে <code class="text-info">cacert.pem</code> নামে save করবেন না:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">New-Item -ItemType Directory -Force C:\xampp\php74\extras\ssl,
+  C:\xampp\php85\extras\ssl | Out-Null
+curl.exe --fail --location https://curl.se/ca/cacert.pem `
+  --output C:\xampp\php74\extras\ssl\cacert.pem
+curl.exe --fail --location https://curl.se/ca/cacert.pem `
+  --output C:\xampp\php85\extras\ssl\cacert.pem
+</code></pre></div>
+<p>প্রতিটি <code class="text-info">php.ini</code>-তে নিজস্ব absolute path সেট করুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">INI</span><pre><code class="language-ini">curl.cainfo = "C:\xampp\php74\extras\ssl\cacert.pem"
+openssl.cafile = "C:\xampp\php74\extras\ssl\cacert.pem"
+</code></pre></div>
+<p>PHP 8.5 ini-তে path হবে <code class="text-info">C:\xampp\php85\extras\ssl\cacert.pem</code>। curl-এর <a href="https://curl.se/docs/caextract.html" target="_blank" rel="noopener noreferrer">official CA extract page</a> এ bundle-এর তথ্য ও hash প্রকাশ করে।</p>
+<h3 id="৪-৫-cli-দ-য়-php-ও-ini-য-চ-ই">৪.৫ CLI দিয়ে PHP ও ini যাচাই</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">&amp; C:\xampp\php74\php.exe -v
+&amp; C:\xampp\php85\php.exe -v
+&amp; C:\xampp\php\php.exe -v
+
+&amp; C:\xampp\php74\php.exe --ini
+&amp; C:\xampp\php85\php.exe --ini
+&amp; C:\xampp\php74\php.exe -m
+&amp; C:\xampp\php85\php.exe -m
+</code></pre></div>
+<p>প্রত্যাশিত: PHP 7.4.33 ও 8.5.13 version দেখা যাবে, এবং <code class="text-info">Loaded Configuration File</code> সঠিক পৃথক <code class="text-info">php.ini</code> দেখাবে। <code class="text-info">php.exe -v</code> CLI; এটি FastCGI listener চালু বা Apache routing প্রমাণ করে না।</p>
+</section>
+<section class="guide-section" aria-labelledby="৫-apache-module-include-order-ও-local-name-resolution">
+<h2 id="৫-apache-module-include-order-ও-local-name-resolution">৫. Apache module, include order ও local name resolution</h2>
+<h3 id="৫-১-proxy-module-য-চ-ই">৫.১ Proxy module যাচাই</h3>
+<p><code class="text-info">C:\xampp\apache\conf\httpd.conf</code>-এ এই লাইনগুলো uncommented/একবার করে আছে কি না দেখুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">LoadModule proxy_module modules/mod_proxy.so
+LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
+</code></pre></div>
+<p>তারপর vhost include:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">Include conf/extra/httpd-vhosts.conf
+</code></pre></div>
+<p>SSL configuration ব্যবহার করলে SSL module এবং <code class="text-info">Include conf/extra/httpd-ssl.conf</code>-ও enabled থাকতে হবে। XAMPP PHP/alias definitions সাধারণত <code class="text-info">httpd-xampp.conf</code>-এ থাকে—একই Alias বা <code class="text-info">Include</code> পুনরায় যোগ করবেন না।</p>
+<p>বর্তমান tested XAMPP-এ <code class="text-info">mod_proxy</code>/<code class="text-info">mod_proxy_fcgi</code> active, <code class="text-info">httpd-vhosts.conf</code> include করা এবং Apache syntax check <code class="text-info">Syntax OK</code> ছিল। Apache-এর official <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy.html" target="_blank" rel="noopener noreferrer">mod_proxy</a> ও <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html" target="_blank" rel="noopener noreferrer">mod_proxy_fcgi</a> documentation দেখুন।</p>
+<h3 id="৫-২-windows-hosts-file">৫.২ Windows hosts file</h3>
+<p>Administrator-এ Notepad/VS Code খুলে এই file edit করুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">C:\Windows\System32\drivers\etc\hosts
+</code></pre></div>
+<p>উদাহরণ:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">127.0.0.1  demo74.test
+127.0.0.1  www.demo74.test
+127.0.0.1  demo85.test
+127.0.0.1  www.demo85.test
+127.0.0.1  takenolizer.local
+127.0.0.1  s3test.cot
+127.0.0.1  www.s3test.cot
+127.0.0.1  aibm.cot
+127.0.0.1  www.aibm.cot
+127.0.0.1  s3s85.cot
+127.0.0.1  www.s3s85.cot
+127.0.0.1  s3s74.cot
+127.0.0.1  www.s3s74.cot
+</code></pre></div>
+<p><code class="text-info">localhost</code> সাধারণত hosts file-এ আগে থেকেই থাকে; duplicate entry যোগ না করে যাচাই করুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Resolve-DnsName demo74.test
+ping.exe -n 1 demo74.test
+</code></pre></div>
+<p><code class="text-info">hosts</code> entry শুধু এই PC-তে কাজ করে। Apache name-based vhost-এ <code class="text-info">ServerName</code>/<code class="text-info">ServerAlias</code>-ও থাকতে হবে—শুধু hosts file edit করলেই site তৈরি হয় না। Apache-এর <a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html" target="_blank" rel="noopener noreferrer">name-based vhost selection</a> ব্যাখ্যা করে যে unknown host প্রথম matching vhost-এ যায়।</p>
+</section>
+<section class="guide-section" aria-labelledby="৬-htdocs-ও-takenolizer-app-এর-ব-ইর-dummy-project">
+<h2 id="৬-htdocs-ও-takenolizer-app-এর-ব-ইর-dummy-project">৬. <code class="text-info">htdocs</code> ও <code class="text-info">takenolizer-app</code>-এর বাইরে dummy project</h2>
+<p>এই sample project দুটো XAMPP-এর <code class="text-info">htdocs</code> এবং <code class="text-info">takenolizer-app</code>—দুই জায়গার বাইরের <code class="text-info">C:\xampp\sites\</code> folder-এ রাখে।</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">New-Item -ItemType Directory -Force `
+  C:\xampp\sites\demo74\public, `
+  C:\xampp\sites\demo85\public | Out-Null
+
+@'
+&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+echo 'Project: demo74', PHP_EOL;
+echo 'PHP: ', PHP_VERSION, PHP_EOL;
+echo 'SAPI: ', PHP_SAPI, PHP_EOL;
+'@ | Set-Content C:\xampp\sites\demo74\public\index.php -Encoding ASCII
+
+@'
+&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+echo 'Project: demo85', PHP_EOL;
+echo 'PHP: ', PHP_VERSION, PHP_EOL;
+echo 'SAPI: ', PHP_SAPI, PHP_EOL;
+'@ | Set-Content C:\xampp\sites\demo85\public\index.php -Encoding ASCII
+</code></pre></div>
+<p>ফল: <code class="text-info">C:\xampp\sites\demo74\public\index.php</code>-এর PHP 7.4, <code class="text-info">C:\xampp\sites\demo85\public\index.php</code>-এর PHP 8.5 দিয়ে চলবে।</p>
+</section>
+<section class="guide-section" aria-labelledby="৭-copy-paste-httpd-vhosts-conf">
+<h2 id="৭-copy-paste-httpd-vhosts-conf">৭. Copy-paste <code class="text-info">httpd-vhosts.conf</code></h2>
+<p>প্রথমে <code class="text-info">C:\xampp\apache\conf\extra\httpd-vhosts.conf</code>-এর backup নিন। নিচের উদাহরণটি বুঝে নিজের বিদ্যমান vhost-এর সঙ্গে merge করুন; অন্ধভাবে পুরো live file overwrite করবেন না। একই host-এর duplicate <code class="text-info">&lt;VirtualHost&gt;</code> তৈরি করবেন না।</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache"># অচেনা HTTP Host-কে default document root/PHP-তে fallback করতে দেবেন না।
+&lt;VirtualHost *:80&gt;
+    ServerName default.invalid
+    &lt;Location /&gt;
+        Require all denied
+    &lt;/Location&gt;
+&lt;/VirtualHost&gt;
+
+# অচেনা HTTPS Host-এর জন্যও rejecting default।
+&lt;VirtualHost *:443&gt;
+    ServerName default.invalid
+    SSLEngine on
+    SSLCertificateFile "C:/xampp/apache/conf/ssl.crt/server.crt"
+    SSLCertificateKeyFile "C:/xampp/apache/conf/ssl.key/server.key"
+    &lt;Location /&gt;
+        Require all denied
+    &lt;/Location&gt;
+&lt;/VirtualHost&gt;
+
+# localhost-কে আলাদা করে allow করুন; না হলে প্রথম rejecting vhost
+# localhost/phpmyadmin-সহ সব unmatched request-এ 403 দিতে পারে।
+&lt;VirtualHost *:80&gt;
+    ServerName localhost
+    DocumentRoot "C:/xampp/htdocs"
+    &lt;Directory "C:/xampp/htdocs"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require local
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;
+
+# PHP 7.4 project: htdocs এবং takenolizer-app-এর বাইরে।
+&lt;VirtualHost *:80&gt;
+    ServerName demo74.test
+    ServerAlias www.demo74.test
+    DocumentRoot "C:/xampp/sites/demo74/public"
+
+    &lt;Directory "C:/xampp/sites/demo74/public"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        DirectoryIndex index.php
+        Require local
+    &lt;/Directory&gt;
+
+    # Windows path mapping; SCRIPT_FILENAME-এ actual disk path পাঠায়।
+    ProxyFCGISetEnvIf "true" SCRIPT_FILENAME "C:/xampp/sites/demo74/public%{reqenv:SCRIPT_NAME}"
+    &lt;FilesMatch "\.php$"&gt;
+        SetHandler "proxy:fcgi://127.0.0.1:9074/"
+    &lt;/FilesMatch&gt;
+
+    ErrorLog "C:/xampp/apache/logs/demo74-error.log"
+    CustomLog "C:/xampp/apache/logs/demo74-access.log" combined
+&lt;/VirtualHost&gt;
+
+# PHP 8.5 project: আলাদা document root ও FastCGI port।
+&lt;VirtualHost *:80&gt;
+    ServerName demo85.test
+    ServerAlias www.demo85.test
+    DocumentRoot "C:/xampp/sites/demo85/public"
+
+    &lt;Directory "C:/xampp/sites/demo85/public"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        DirectoryIndex index.php
+        Require local
+    &lt;/Directory&gt;
+
+    ProxyFCGISetEnvIf "true" SCRIPT_FILENAME "C:/xampp/sites/demo85/public%{reqenv:SCRIPT_NAME}"
+    &lt;FilesMatch "\.php$"&gt;
+        SetHandler "proxy:fcgi://127.0.0.1:9085/"
+    &lt;/FilesMatch&gt;
+
+    ErrorLog "C:/xampp/apache/logs/demo85-error.log"
+    CustomLog "C:/xampp/apache/logs/demo85-access.log" combined
+&lt;/VirtualHost&gt;
+</code></pre></div>
+<h3 id="৭-১-ক-ন-handler-এ-slash-ও-scriptfilename-আছ">৭.১ কেন handler-এ slash ও <code class="text-info">SCRIPT_FILENAME</code> আছে</h3>
+<ul class="mb-4"><li>Handler-এর শেষে slash রাখুন: <code class="text-info">SetHandler "proxy:fcgi://127.0.0.1:9074/"</code>। এই setup-এ slash বাদ দিলে malformed proxy target/DNS lookup error দেখা গেছে।</li><li>Windows FastCGI request-এ সঠিক filesystem script path না গেলে <code class="text-info">No input file specified</code> আসতে পারে। উপরের <code class="text-info">ProxyFCGISetEnvIf</code> backend-কে document root + request script path দেয়। Apache-এর <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html#proxyfcgisetenvif" target="_blank" rel="noopener noreferrer">ProxyFCGISetEnvIf documentation</a> দেখুন।</li><li><code class="text-info">SetHandler</code> শুধু <code class="text-info">.php</code> file-এ প্রযোজ্য। কোনো vhost-এ handler না থাকলে XAMPP global PHP module/default handler-এ fallback হতে পারে; unknown-host rejecting vhost সেই ঝুঁকি কমায়।</li><li><code class="text-info">Require local</code> local developer-এর জন্য নিরাপদ। LAN থেকে access সত্যিই দরকার হলে নির্দিষ্ট network policy/firewall লিখে দিন; অকারণে <code class="text-info">Require all granted</code> করবেন না।</li><li><code class="text-info">AllowOverride All</code> project-এর <code class="text-info">.htaccess</code> rewrite-এর জন্য। PHP <code class="text-info">php_value</code>/<code class="text-info">php_flag</code> FastCGI mode-এ <code class="text-info">mod_php</code> settings হিসেবে কাজ করবে না—প্রয়োজনীয় PHP directive সংশ্লিষ্ট version-এর <code class="text-info">php.ini</code>-তে রাখুন।</li></ul>
+<h3 id="৭-২-বর-তম-ন-ব-স-তব-host-গ-ল-র-port">৭.২ বর্তমান বাস্তব host-গুলোর port</h3>
+<p>বর্তমান live configuration-এ নিচের মত map থাকতে হবে:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache"># takenolizer.local: PHP 8.5, HTTP এবং HTTPS
+SetHandler "proxy:fcgi://127.0.0.1:9085/"
+
+# s3test.cot এবং s3s85.cot: PHP 8.5
+SetHandler "proxy:fcgi://127.0.0.1:9085/"
+
+# aibm.cot এবং s3s74.cot: PHP 7.4
+SetHandler "proxy:fcgi://127.0.0.1:9074/"
+</code></pre></div>
+<p>প্রতিটি host-এ নিজস্ব <code class="text-info">DocumentRoot</code>, matching <code class="text-info">&lt;Directory&gt;</code> এবং উপযুক্ত <code class="text-info">SCRIPT_FILENAME</code> path দিন। <code class="text-info">www</code> alias দরকার হলে সংশ্লিষ্ট block-এ <code class="text-info">ServerAlias www.example.test</code> যোগ করুন। <code class="text-info">takenolizer.local</code>-এর বর্তমান config-এ <code class="text-info">www.takenolizer.local</code> alias নেই—চাইলে একই vhost-এ স্পষ্ট করে যোগ করুন।</p>
+<h3 id="৭-৩-https-এর-optional-demo-vhost">৭.৩ HTTPS-এর optional demo vhost</h3>
+<p>Apache-এ SSL module/<code class="text-info">Listen 443</code> active থাকলেই এই pattern যোগ করুন। Local self-signed XAMPP certificate-এ browser certificate warning স্বাভাবিক; public trusted certificate হিসেবে ব্যবহার করবেন না।</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">&lt;VirtualHost *:443&gt;
+    ServerName demo85.test
+    DocumentRoot "C:/xampp/sites/demo85/public"
+    SSLEngine on
+    SSLCertificateFile "C:/xampp/apache/conf/ssl.crt/server.crt"
+    SSLCertificateKeyFile "C:/xampp/apache/conf/ssl.key/server.key"
+
+    &lt;Directory "C:/xampp/sites/demo85/public"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        DirectoryIndex index.php
+        Require local
+    &lt;/Directory&gt;
+
+    ProxyFCGISetEnvIf "true" SCRIPT_FILENAME "C:/xampp/sites/demo85/public%{reqenv:SCRIPT_NAME}"
+    &lt;FilesMatch "\.php$"&gt;
+        SetHandler "proxy:fcgi://127.0.0.1:9085/"
+    &lt;/FilesMatch&gt;
+&lt;/VirtualHost&gt;
+</code></pre></div>
+</section>
+<section class="guide-section" aria-labelledby="৮-phpmyadmin-ও-localhost">
+<h2 id="৮-phpmyadmin-ও-localhost">৮. phpMyAdmin ও <code class="text-info">localhost</code></h2>
+<p>XAMPP-এর phpMyAdmin alias সাধারণত <code class="text-info">C:\xampp\apache\conf\extra\httpd-xampp.conf</code>-এ থাকে:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">Alias /phpmyadmin "C:/xampp/phpMyAdmin/"
+&lt;Directory "C:/xampp/phpMyAdmin"&gt;
+    AllowOverride AuthConfig
+    Require local
+&lt;/Directory&gt;
+</code></pre></div>
+<p>এই directory access local-only রাখা ইচ্ছাকৃত। Browser URL:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">http://localhost/phpmyadmin/
+</code></pre></div>
+<p>যদি <code class="text-info">default.invalid</code> rejecting vhost-ই <code class="text-info">localhost</code>-এর প্রথম/কার্যকর match হয়, phpMyAdmin-এর নিজের <code class="text-info">Require local</code> থাকা সত্ত্বেও 403 হতে পারে। তাই <code class="text-info">ServerName localhost</code>-সহ explicit local vhost রাখুন। phpMyAdmin-এর Alias/Directory block সরাবেন না; একই Alias duplicate-ও করবেন না।</p>
+<p><strong>403 হলে:</strong> <code class="text-info">httpd.exe -S</code>-এ <code class="text-info">localhost</code> vhost আছে কি না দেখুন, <code class="text-info">localhost</code> browser request loopback থেকে এসেছে কি না নিশ্চিত করুন, এবং <code class="text-info">httpd-xampp.conf</code>-এ Alias/<code class="text-info">Require local</code> যাচাই করুন। <code class="text-info">default.invalid</code>-কে allow করে সমস্যা পাশ কাটাবেন না।</p>
+</section>
+<section class="guide-section" aria-labelledby="৯-copy-paste-management-script-start-all-xampp-bat">
+<h2 id="৯-copy-paste-management-script-start-all-xampp-bat">৯. Copy-paste management script: <code class="text-info">start-all-xampp.bat</code></h2>
+<p>নিচের tested script-টি <code class="text-info">C:\xampp\start-all-xampp.bat</code> নামে save করুন। এটি দুইটি FastCGI process loopback-এ চালু করে, listener readiness যাচাই করে, Apache syntax test করে, তারপর Apache ও MySQL/MariaDB hidden window-তে চালায়। Logs যাবে <code class="text-info">C:\xampp\tmp\</code>-এ।</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">BAT</span><pre><code class="language-bat">@echo off
+setlocal
+set "PHP_FCGI_MAX_REQUESTS=10000"
+
+call :startFastCgi 9074 "C:\xampp\php74\php-cgi.exe" "C:\xampp\php74\php.ini" "C:\xampp\tmp\php74-fastcgi.pid"
+if errorlevel 1 goto startup_failed
+set "PHP74_STARTED=1"
+
+call :startFastCgi 9085 "C:\xampp\php85\php-cgi.exe" "C:\xampp\php85\php.ini" "C:\xampp\tmp\php85-fastcgi.pid"
+if errorlevel 1 goto startup_failed
+set "PHP85_STARTED=1"
+
+"C:\xampp\apache\bin\httpd.exe" -t -f "C:\xampp\apache\conf\httpd.conf"
+if errorlevel 1 goto startup_failed
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $exe='C:\xampp\apache\bin\httpd.exe'; $existing=Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'httpd.exe' -and $_.ExecutablePath -ieq $exe } | Select-Object -First 1; if($existing) { Write-Host 'XAMPP Apache is already running' } else { $p=Start-Process -FilePath $exe -ArgumentList @('-d','C:\xampp\apache','-f','C:\xampp\apache\conf\httpd.conf') -WorkingDirectory 'C:\xampp\apache' -WindowStyle Hidden -PassThru -RedirectStandardOutput 'C:\xampp\tmp\httpd-start.out.log' -RedirectStandardError 'C:\xampp\tmp\httpd-start.err.log'; Start-Sleep -Seconds 2; $p.Refresh(); if($p.HasExited) { throw 'Apache exited during startup; inspect C:\xampp\apache\logs and C:\xampp\tmp\httpd-start.err.log' }; Write-Host ('Apache started (PID ' + $p.Id + ')') }"
+if errorlevel 1 goto startup_failed
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $exe='C:\xampp\mysql\bin\mysqld.exe'; $existing=Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'mysqld.exe' -and $_.ExecutablePath -ieq $exe } | Select-Object -First 1; if($existing) { Write-Host 'XAMPP MySQL is already running' } else { $p=Start-Process -FilePath $exe -ArgumentList @('--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone') -WorkingDirectory 'C:\xampp' -WindowStyle Hidden -PassThru -RedirectStandardOutput 'C:\xampp\tmp\mysqld-start.out.log' -RedirectStandardError 'C:\xampp\tmp\mysqld-start.err.log'; Start-Sleep -Seconds 2; $p.Refresh(); if($p.HasExited) { throw 'MySQL exited during startup; inspect C:\xampp\mysql\data and C:\xampp\tmp\mysqld-start.err.log' }; Write-Host ('MySQL started (PID ' + $p.Id + ')') }"
+if errorlevel 1 goto startup_failed
+
+echo FastCGI, Apache and MySQL startup commands completed.
+exit /b 0
+
+:startup_failed
+if defined PHP74_STARTED call :stopManagedFastCgi 9074 "C:\xampp\php74\php-cgi.exe" "C:\xampp\tmp\php74-fastcgi.pid"
+if defined PHP85_STARTED call :stopManagedFastCgi 9085 "C:\xampp\php85\php-cgi.exe" "C:\xampp\tmp\php85-fastcgi.pid"
+echo XAMPP startup failed. Review the error above and component logs.
+exit /b 1
+
+:stopManagedFastCgi
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $port=[int]'%~1'; $exe='%~2'; $pidFile='%~3'; if(Test-Path -LiteralPath $pidFile) { $id=[int](Get-Content -LiteralPath $pidFile -Raw); $p=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $id); if($p -and $p.Name -ieq 'php-cgi.exe' -and $p.ExecutablePath -ieq $exe -and $p.CommandLine.Contains('127.0.0.1:' + $port)) { Stop-Process -Id $id -ErrorAction Stop; Remove-Item -LiteralPath $pidFile -Force; Write-Host ('Rolled back PHP FastCGI PID ' + $id) } else { Write-Warning ('PID file mismatch for port ' + $port + '; no process was terminated') } }"
+exit /b 0
+
+:startFastCgi
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $env:PHP_FCGI_MAX_REQUESTS='10000'; $port=[int]'%~1'; $exe='%~2'; $ini='%~3'; $pidFile='%~4'; if(!(Test-Path -LiteralPath $exe) -or !(Test-Path -LiteralPath $ini)) { throw ('Missing FastCGI executable or ini for port ' + $port) }; $listener=[System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback,$port); try { $listener.Start() } catch { throw ('Port 127.0.0.1:' + $port + ' is already in use') } finally { $listener.Stop() }; $p=Start-Process -FilePath $exe -ArgumentList @('-b',('127.0.0.1:' + $port),'-c',$ini) -WorkingDirectory (Split-Path $exe) -WindowStyle Hidden -PassThru -RedirectStandardOutput ('C:\xampp\tmp\php' + $port + '-fastcgi.out.log') -RedirectStandardError ('C:\xampp\tmp\php' + $port + '-fastcgi.err.log'); $ready=$false; for($i=0;$i -lt 20;$i++) { $client=[System.Net.Sockets.TcpClient]::new(); try { $client.Connect('127.0.0.1',$port); $ready=$true; break } catch { Start-Sleep -Milliseconds 250 } finally { $client.Close() } }; $p.Refresh(); if(!$ready -or $p.HasExited) { if(!$p.HasExited) { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue }; throw ('PHP FastCGI failed to listen on 127.0.0.1:' + $port + '; inspect C:\xampp\tmp startup logs') }; [System.IO.File]::WriteAllText($pidFile,[string]$p.Id); Write-Host ('PHP FastCGI listening on 127.0.0.1:' + $port + ' (PID ' + $p.Id + ')')"
+if errorlevel 1 exit /b 1
+exit /b 0
+</code></pre></div>
+</section>
+<section class="guide-section" aria-labelledby="১০-copy-paste-safe-shutdown-stop-all-xampp-bat">
+<h2 id="১০-copy-paste-safe-shutdown-stop-all-xampp-bat">১০. Copy-paste safe shutdown: <code class="text-info">stop-all-xampp.bat</code></h2>
+<p><code class="text-info">C:\xampp\stop-all-xampp.bat</code> নামে save করুন। এটি MySQL root-এ password নেই ধরে <code class="text-info">mysqladmin</code> দিয়ে shutdown চায়; managed PHP PID file ও executable/port মিলিয়ে process থামায়। Apache service না থাকলে শুধু সেই XAMPP Apache parent/worker process-গুলোকেই থামায়, যাদের executable ও config path মেলে।</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">BAT</span><pre><code class="language-bat">@echo off
+setlocal
+set "FAILED=0"
+
+"C:\xampp\mysql\bin\mysqladmin.exe" -u root shutdown
+if errorlevel 1 (
+    echo MySQL graceful shutdown failed. Check whether root requires a password.
+    set "FAILED=1"
+)
+
+"C:\xampp\apache\bin\httpd.exe" -k stop -d "C:\xampp\apache" -f "C:\xampp\apache\conf\httpd.conf"
+if errorlevel 1 (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $pidFile='C:\xampp\apache\logs\httpd.pid'; $exe='C:\xampp\apache\bin\httpd.exe'; $config='-f C:\xampp\apache\conf\httpd.conf'; if(!(Test-Path -LiteralPath $pidFile)) { throw 'Apache stop failed and no Apache PID file exists' }; $id=[int](Get-Content -LiteralPath $pidFile -Raw); $parent=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $id); if(!$parent) { Remove-Item -LiteralPath $pidFile -Force; Write-Warning 'Removed a stale Apache PID file'; exit 0 }; if($parent.Name -ine 'httpd.exe' -or $parent.ExecutablePath -ine $exe -or !$parent.CommandLine.Contains($config)) { throw 'Apache PID file did not match the XAMPP Apache process; no process was terminated' }; $targets=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'httpd.exe' -and $_.ExecutablePath -ieq $exe -and $_.CommandLine.Contains($config) }); foreach($target in ($targets | Where-Object { [int]$_.ProcessId -ne $id })) { Stop-Process -Id ([int]$target.ProcessId) -ErrorAction Stop }; Stop-Process -Id $id -ErrorAction Stop; Start-Sleep -Seconds 2; $remaining=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'httpd.exe' -and $_.ExecutablePath -ieq $exe -and $_.CommandLine.Contains($config) }); if($remaining.Count -gt 0) { throw 'Verified XAMPP Apache parent/worker processes remain after shutdown' }; Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue; Write-Warning 'Apache is not installed as a Windows service; stopped only the verified XAMPP Apache PIDs after -k stop failed'"
+    if errorlevel 1 (
+        echo Apache stop failed; no unverified process was terminated.
+        set "FAILED=1"
+    )
+)
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; foreach($c in @(@{Port=9074;Exe='C:\xampp\php74\php-cgi.exe';Pid='C:\xampp\tmp\php74-fastcgi.pid'},@{Port=9085;Exe='C:\xampp\php85\php-cgi.exe';Pid='C:\xampp\tmp\php85-fastcgi.pid'})) { if(Test-Path -LiteralPath $c.Pid) { $id=[int](Get-Content -LiteralPath $c.Pid -Raw); $p=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $id); if($p -and $p.Name -ieq 'php-cgi.exe' -and $p.ExecutablePath -ieq $c.Exe -and $p.CommandLine.Contains('127.0.0.1:' + $c.Port)) { Stop-Process -Id $id -ErrorAction Stop; Wait-Process -Id $id -Timeout 5 -ErrorAction SilentlyContinue; Write-Host ('Stopped managed PHP FastCGI PID ' + $id + ' on port ' + $c.Port) } else { Write-Warning ('PID file did not match the expected PHP FastCGI process for port ' + $c.Port + '; no process was terminated') }; Remove-Item -LiteralPath $c.Pid -Force } else { Write-Host ('No managed PHP FastCGI PID file for port ' + $c.Port) } }"
+if errorlevel 1 (
+    echo A managed PHP FastCGI process could not be stopped safely.
+    set "FAILED=1"
+)
+
+if "%FAILED%"=="1" exit /b 1
+echo XAMPP stop commands completed.
+exit /b 0
+</code></pre></div>
+<p><code class="text-info">httpd.exe -k stop</code> service mode-এ চলে; Apache service install না থাকলে <code class="text-info">AH00436: No installed service named "Apache2.4"</code> আসতে পারে। উপরের fallback সেই exact standalone XAMPP process-গুলো থামায়। <code class="text-info">taskkill /IM php-cgi.exe</code> বা <code class="text-info">Stop-Process -Name php-cgi</code> ব্যবহার করবেন না—অন্য application-এর PHP process-ও বন্ধ হয়ে যেতে পারে।</p>
+<p>যদি MySQL root password set করা থাকে, startup/shutdown command-কে আপনার authentication policy অনুযায়ী configure করুন; password script/source control-এ hard-code করবেন না। Shutdown ব্যর্থ হলেও script অন্য managed components থামানোর চেষ্টা করে এবং শেষে non-zero exit code দেয়।</p>
+</section>
+<section class="guide-section" aria-labelledby="১১-black-console-ছ-ড়-ই-চ-ল-ন-ও-windows-auto-start">
+<h2 id="১১-black-console-ছ-ড়-ই-চ-ল-ন-ও-windows-auto-start">১১. Black console ছাড়াই চালানো ও Windows auto-start</h2>
+<p>Batch file-টি double-click করলে batch-এর নিজস্ব console window দেখা যেতে পারে। Child Apache/PHP/MySQL process hidden হলেও launcher console এড়াতে Windows Script Host wrapper ব্যবহার করুন।</p>
+<p><code class="text-info">C:\xampp\start-all-xampp-hidden.vbs</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">VBSCRIPT</span><pre><code class="language-vbscript">Set shell = CreateObject("WScript.Shell")
+shell.Run "cmd.exe /c ""C:\xampp\start-all-xampp.bat"" &gt; ""C:\xampp\tmp\start-all-xampp.log"" 2&gt;&amp;1", 0, False
+</code></pre></div>
+<p><code class="text-info">C:\xampp\stop-all-xampp-hidden.vbs</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">VBSCRIPT</span><pre><code class="language-vbscript">Set shell = CreateObject("WScript.Shell")
+shell.Run "cmd.exe /c ""C:\xampp\stop-all-xampp.bat"" &gt; ""C:\xampp\tmp\stop-all-xampp.log"" 2&gt;&amp;1", 0, False
+</code></pre></div>
+<p><code class="text-info">wscript.exe C:\xampp\start-all-xampp-hidden.vbs</code> দিয়ে start করুন; shutdown-এ stop wrapper চালান। Diagnostics দরকার হলে <code class="text-info">.bat</code>-কে সরাসরি PowerShell/Command Prompt থেকে চালান, যাতে warning/error দেখা যায়। Hidden launcher output log-এ রাখে।</p>
+<h3 id="task-scheduler-এ-login-এর-সময়-auto-start">Task Scheduler-এ login-এর সময় auto-start</h3>
+<ol class="mb-4"><li>Task Scheduler → <strong>Create Task</strong>।</li><li><strong>General:</strong> নাম <code class="text-info">XAMPP Multi-PHP</code>; প্রয়োজন হলে <strong>Run with highest privileges</strong>। নিজের interactive user-এ চালানো সহজ, কারণ log path ও local config সেই account-এর।</li><li><strong>Trigger:</strong> <strong>At log on</strong> (নিজের account)।</li><li><strong>Action:</strong> Program <code class="text-info">wscript.exe</code>; arguments <code class="text-info">"C:\xampp\start-all-xampp-hidden.vbs"</code>।</li><li>একই Task একাধিকবার চললে <strong>Do not start a new instance</strong> নির্বাচন করুন।</li><li>একই সময়ে XAMPP Control Panel-এর Apache/MySQL auto-start অথবা Windows service-ও enable করে duplicate start করবেন না।</li></ol>
+<p>Machine boot-এ user login ছাড়াই চালানো দরকার হলে service/task identity, file ACL, MySQL credentials ও logging আলাদা করে পরীক্ষা করুন। সাধারণ development PC-তে logon trigger তুলনামূলক সহজ ও বোধগম্য।</p>
+</section>
+<section class="guide-section" aria-labelledby="১২-start-port-php-version-ও-http-test">
+<h2 id="১২-start-port-php-version-ও-http-test">১২. Start, port, PHP version ও HTTP test</h2>
+<h3 id="১২-১-syntax-ও-vhost-table">১২.১ Syntax ও vhost table</h3>
+<p>PowerShell:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">&amp; C:\xampp\apache\bin\httpd.exe -t
+&amp; C:\xampp\apache\bin\httpd.exe -S
+</code></pre></div>
+<p>প্রথম command-এর প্রত্যাশিত output:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">Syntax OK
+</code></pre></div>
+<p><code class="text-info">-S</code> output-এ <code class="text-info">default.invalid</code> প্রথম/default host, <code class="text-info">localhost</code>, এবং প্রতিটি <code class="text-info">ServerName</code>/<code class="text-info">ServerAlias</code> সঠিক port-এ দেখুন।</p>
+<h3 id="১২-২-port-listeners">১২.২ Port listeners</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">$ports = 80,443,3306,9074,9085
+Get-NetTCPConnection -State Listen |
+  Where-Object { $ports -contains $_.LocalPort } |
+  Sort-Object LocalPort |
+  Select-Object LocalAddress,LocalPort,OwningProcess
+</code></pre></div>
+<p>Process ও window handle:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Get-CimInstance Win32_Process |
+  Where-Object {
+    $_.Name -in @('httpd.exe','php-cgi.exe','mysqld.exe') -and
+    $_.ExecutablePath -like 'C:\xampp\*'
+  } |
+  Select-Object Name,ProcessId,ExecutablePath,CommandLine
+
+Get-Process httpd,php-cgi,mysqld -ErrorAction SilentlyContinue |
+  Select-Object ProcessName,Id,MainWindowHandle
+</code></pre></div>
+<p>সব service process-এর <code class="text-info">MainWindowHandle</code> শূন্য থাকা উচিত; এটি process-এর জন্য visible main window নেই বোঝায়, তবে launcher-এর console লুকাতে <code class="text-info">.vbs</code> ব্যবহার করুন।</p>
+<h3 id="১২-৩-backend-port-দ-র-ত-পর-ক-ষ">১২.৩ Backend port দ্রুত পরীক্ষা</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Test-NetConnection 127.0.0.1 -Port 9074
+Test-NetConnection 127.0.0.1 -Port 9085
+Test-NetConnection 127.0.0.1 -Port 80
+Test-NetConnection 127.0.0.1 -Port 443
+Test-NetConnection 127.0.0.1 -Port 3306
+</code></pre></div>
+<p><code class="text-info">TcpTestSucceeded : True</code> listener reachability বোঝায়; PHP version সঠিক কি না তা প্রমাণ করে না।</p>
+<h3 id="১২-৪-temporary-php-probe">১২.৪ Temporary PHP probe</h3>
+<p>প্রতিটি site-এর DocumentRoot-এ সাময়িক <code class="text-info">fcgi-probe.php</code> তৈরি করুন:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">PHP</span><pre><code class="language-php">&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+echo PHP_VERSION, '|', PHP_SAPI, PHP_EOL;
+</code></pre></div>
+<p>সাইট অনুযায়ী <code class="text-info">DocumentRoot</code>-এ file রাখুন এবং নির্দিষ্ট Host header-সহ curl চালান:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">curl.exe --silent --show-error --resolve aibm.cot:80:127.0.0.1 `
+  http://aibm.cot/fcgi-probe.php
+
+curl.exe --silent --show-error --resolve s3s85.cot:80:127.0.0.1 `
+  http://s3s85.cot/fcgi-probe.php
+
+curl.exe --silent --show-error --resolve takenolizer.local:443:127.0.0.1 -k `
+  https://takenolizer.local/fcgi-probe.php
+</code></pre></div>
+<p>প্রত্যাশিত body: <code class="text-info">7.4.33|cgi-fcgi</code> অথবা <code class="text-info">8.5.13|cgi-fcgi</code>। <code class="text-info">--resolve</code> DNS/hosts file ছাড়াই test request-এ IP override করে; <code class="text-info">-k</code> শুধু local self-signed HTTPS test-এর জন্য, production certificate validation বন্ধ করবেন না।</p>
+<p>প্রতিটি probe শেষ হলে file delete করুন—<code class="text-info">phpinfo()</code> public/document root-এ রেখে দেবেন না। Probe ছাড়া page test:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">curl.exe --silent --show-error --output NUL --write-out "HTTP=%{http_code}`n" `
+  --resolve localhost:80:127.0.0.1 http://localhost/phpmyadmin/
+
+curl.exe --silent --show-error --output NUL --write-out "HTTP=%{http_code}`n" `
+  --resolve default.invalid:80:127.0.0.1 http://default.invalid/
+</code></pre></div>
+<p>প্রত্যাশিত: phpMyAdmin local থেকে HTTP 200/login page; <code class="text-info">default.invalid</code> HTTP 403। HTTPS default test:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">curl.exe -k --silent --show-error --output NUL --write-out "HTTP=%{http_code}`n" `
+  --resolve default.invalid:443:127.0.0.1 https://default.invalid/
+</code></pre></div>
+</section>
+<section class="guide-section" aria-labelledby="১৩-error-হল-ধ-প-ধ-প-সম-ধ-ন">
+<h2 id="১৩-error-হল-ধ-প-ধ-প-সম-ধ-ন">১৩. Error হলে ধাপে ধাপে সমাধান</h2>
+<h3 id="ah00526-syntax-error"><code class="text-info">AH00526</code> / <code class="text-info">Syntax error</code></h3>
+<ol class="mb-4"><li><code class="text-info">httpd.exe -t</code> চালান।</li><li>Output-এ দেখানো file/line-এ quote, closing <code class="text-info">&lt;/Directory&gt;</code>/<code class="text-info">&lt;/VirtualHost&gt;</code>, path ও duplicate directive দেখুন।</li><li><code class="text-info">httpd.exe -S</code> সফল না হওয়া পর্যন্ত restart করবেন না।</li></ol>
+<h3 id="503-service-unavailable-connection-refused-proxy-error"><code class="text-info">503 Service Unavailable</code>, <code class="text-info">Connection refused</code>, proxy error</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Test-NetConnection 127.0.0.1 -Port 9074
+Test-NetConnection 127.0.0.1 -Port 9085
+Get-Content C:\xampp\tmp\php9074-fastcgi.err.log -Tail 50
+Get-Content C:\xampp\tmp\php9085-fastcgi.err.log -Tail 50
+Get-Content C:\xampp\apache\logs\error.log -Tail 80
+</code></pre></div>
+<ul class="mb-4"><li>Listener বন্ধ হলে প্রথমে সংশ্লিষ্ট <code class="text-info">php-cgi.exe</code> start error/ini/port conflict ঠিক করুন।</li><li>Vhost handler ভুল port-এ গেলে handler-এ <code class="text-info">9074</code>/<code class="text-info">9085</code> মিলিয়ে নিন।</li><li>Port আগে থেকেই অন্য process নিলে PID/process path যাচাই করুন; blind <code class="text-info">taskkill</code> করবেন না।</li><li>PHP-FCGI service Apache-এর আগে চালু করতে হবে; management script এই sequence অনুসরণ করে।</li></ul>
+<h3 id="no-input-file-specified"><code class="text-info">No input file specified</code></h3>
+<ul class="mb-4"><li><code class="text-info">DocumentRoot</code> এবং <code class="text-info">&lt;Directory&gt;</code>-এর path এক কি না দেখুন।</li><li><code class="text-info">ProxyFCGISetEnvIf</code>-এর <code class="text-info">SCRIPT_FILENAME</code>-এ ওই project-এর exact Windows path আছে কি না দেখুন।</li><li>PHP file-এর URL ও disk path-এর বানান, slash এবং file permissions মিলিয়ে দেখুন।</li><li><code class="text-info">SetHandler</code> proxy address শেষে <code class="text-info">/</code> আছে কি না দেখুন।</li></ul>
+<h3 id="সঠ-ক-php-version-নয়-default-php-দ-য়-page-চল">সঠিক PHP version নয় / default PHP দিয়ে page চলে</h3>
+<ul class="mb-4"><li>Request সত্যিই ওই vhost-এর <code class="text-info">ServerName</code>/<code class="text-info">ServerAlias</code>-এ যাচ্ছে কি না <code class="text-info">curl --resolve</code> দিয়ে পরীক্ষা করুন।</li><li><code class="text-info">httpd.exe -S</code>-এ host কোন vhost-এ match করছে দেখুন।</li><li>ওই vhost-এ <code class="text-info">.php</code> handler আছে কি না এবং port সঠিক কি না দেখুন।</li><li>Unmatched host first/default vhost-এ যায়; default host-কে deny করুন, এবং বৈধ <code class="text-info">localhost</code>-এর জন্য explicit local vhost রাখুন।</li><li>Project <code class="text-info">.htaccess</code>-এ পুরোনো <code class="text-info">AddHandler application/x-httpd-ea-php...</code>, LSAPI/cPanel rule, Linux path বা PHP <code class="text-info">php_value</code> block থাকলে সরান। Apache rewrite/security directives যাচাই করে রাখুন।</li></ul>
+<h3 id="extension-warning-dll-missing">Extension warning / DLL missing</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">&amp; C:\xampp\php74\php.exe --ini
+&amp; C:\xampp\php74\php.exe -m
+&amp; C:\xampp\php85\php.exe --ini
+&amp; C:\xampp\php85\php.exe -m
+</code></pre></div>
+<ul class="mb-4"><li><code class="text-info">extension_dir</code> ওই version-এর নিজস্ব <code class="text-info">ext</code> directory-তে নির্দেশ করছে কি না দেখুন।</li><li>DLL আছে কি না, extension directive duplicate কি না, compiler/architecture/build type মেলে কি না দেখুন।</li><li>PHP CGI-এর stderr log এবং CLI warning দেখুন। এক version-এর extension DLL অন্য version-এ ব্যবহার করবেন না।</li></ul>
+<h3 id="phpmyadmin-http-403">phpMyAdmin HTTP 403</h3>
+<ul class="mb-4"><li><code class="text-info">httpd-xampp.conf</code>-এর <code class="text-info">/phpmyadmin</code> Alias এবং <code class="text-info">Require local</code> block active কি না দেখুন।</li><li><code class="text-info">httpd-vhosts.conf</code>-এ <code class="text-info">ServerName localhost</code> vhost রাখুন। Catch-all <code class="text-info">default.invalid</code> সব unmatched Host deny করুক, কিন্তু localhost-কে explicit local vhost-এ match করান।</li><li>Request local loopback-এ যাচ্ছে কি না <code class="text-info">curl.exe --resolve localhost:80:127.0.0.1 http://localhost/phpmyadmin/</code> দিয়ে যাচাই করুন।</li></ul>
+<h3 id="httpd-exe--k-stop-বল-service-প-ওয়-য-য়ন"><code class="text-info">httpd.exe -k stop</code> বলে service পাওয়া যায়নি</h3>
+<p>যদি Apache Windows service হিসেবে install না করা হয়, <code class="text-info">AH00436</code> expected। XAMPP Control Panel বা verified standalone process manager ব্যবহার করুন। Process বন্ধ না হলে প্রথমে <code class="text-info">C:\xampp\apache\logs\httpd.pid</code> ও process executable/config path মেলান; stale PID file দেখে নির্বিচারে অন্য PID kill করবেন না।</p>
+</section>
+<section class="guide-section" aria-labelledby="১৪-htaccess-এর-জন-য-ন-য়ম">
+<h2 id="১৪-htaccess-এর-জন-য-ন-য়ম">১৪. <code class="text-info">.htaccess</code>-এর জন্য নিয়ম</h2>
+<ul class="mb-4"><li>Rewrite, access control, headers, cache policy ইত্যাদি Apache rule প্রয়োজন হলে <code class="text-info">.htaccess</code>-এ রাখা যায়—vhost-এ <code class="text-info">AllowOverride</code> অনুমতি থাকতে হবে।</li><li><code class="text-info">php_value</code> এবং <code class="text-info">php_flag</code> সাধারণত Apache <code class="text-info">mod_php</code>-এর জন্য; FastCGI-তে এগুলো নির্ভরযোগ্য PHP ini override নয় এবং “Invalid command” error-ও দিতে পারে। PHP setting <code class="text-info">C:\xampp\php74\php.ini</code> অথবা <code class="text-info">C:\xampp\php85\php.ini</code>-তে দিন।</li><li>cPanel/LSAPI handler (<code class="text-info">AddHandler application/x-httpd-ea-php...</code>) Windows XAMPP FastCGI handler নয়।</li><li><code class="text-info">/opt/alt/php...</code>, <code class="text-info">/var/lib/php...</code>-এর মত Linux server path Windows config-এ ব্যবহার করবেন না।</li><li>কোনো stale rule সরানোর আগে rewrite/security directives আলাদা করে পড়ে নিন; পুরো <code class="text-info">.htaccess</code> অন্ধভাবে empty করবেন না।</li></ul>
+</section>
+<section class="guide-section" aria-labelledby="১৫-release-checklist">
+<h2 id="১৫-release-checklist">১৫. Release checklist</h2>
+<ul class="mb-4"><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>XAMPP, Apache এবং PHP binary official source থেকে নেওয়া; version/architecture/runtime মেলে।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>PHP 7.4 legacy compatibility-এর জন্য loopback-only এবং internet-exposed নয়।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">php74</code> ও <code class="text-info">php85</code> আলাদা directory, <code class="text-info">php.ini</code>, <code class="text-info">ext</code>, <code class="text-info">tmp</code>, log path ব্যবহার করে।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>Apache-এ <code class="text-info">mod_proxy</code>, <code class="text-info">mod_proxy_fcgi</code> active; <code class="text-info">httpd.exe -t</code> → <code class="text-info">Syntax OK</code>।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">httpd.exe -S</code>-এ default reject, explicit localhost এবং project vhost ঠিক আছে।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>PHP 7.4 <code class="text-info">9074</code>, PHP 8.5 <code class="text-info">9085</code>-এ শুধু <code class="text-info">127.0.0.1</code> bind।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>প্রতিটি <code class="text-info">.php</code> vhost-এর <code class="text-info">DocumentRoot</code>, <code class="text-info">SCRIPT_FILENAME</code>, FastCGI port মিলেছে।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">localhost/phpmyadmin</code> local-only; default-invalid HTTP/HTTPS 403।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>PHP probe প্রত্যাশিত <code class="text-info">PHP_VERSION|cgi-fcgi</code> দিয়েছে; temporary file মুছে ফেলা হয়েছে।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>Startup ও shutdown script test করা হয়েছে; port/process/PID file state যাচাই করা হয়েছে।</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>একই Apache/MySQL একসঙ্গে Control Panel, service এবং script দিয়ে duplicate start হচ্ছে না।</li></ul>
+</section>
+<section class="guide-section" aria-labelledby="official-reference">
+<h2 id="official-reference">Official reference</h2>
+<ul class="mb-4"><li><a href="https://www.apachefriends.org/download.html" target="_blank" rel="noopener noreferrer">Apache Friends — XAMPP download</a></li><li><a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">Apache Friends — Windows FAQ, start/stop/security</a></li><li><a href="https://windows.php.net/download/" target="_blank" rel="noopener noreferrer">PHP — Windows downloads</a></li><li><a href="https://windows.php.net/downloads/releases/archives/" target="_blank" rel="noopener noreferrer">PHP — Windows release archive</a></li><li><a href="https://www.php.net/manual/en/install.windows.manual.php" target="_blank" rel="noopener noreferrer">PHP manual — Windows binaries, TS/NTS, Visual C++ runtime</a></li><li><a href="https://www.php.net/manual/en/configuration.file.php" target="_blank" rel="noopener noreferrer">PHP manual — <code class="text-info">php.ini</code> search order</a></li><li><a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">PHP — supported branches</a></li><li><a href="https://www.php.net/eol.php" target="_blank" rel="noopener noreferrer">PHP — unsupported/EOL branches</a></li><li><a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy.html" target="_blank" rel="noopener noreferrer">Apache 2.4 — <code class="text-info">mod_proxy</code></a></li><li><a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html" target="_blank" rel="noopener noreferrer">Apache 2.4 — <code class="text-info">mod_proxy_fcgi</code> and <code class="text-info">ProxyFCGISetEnvIf</code></a></li><li><a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html" target="_blank" rel="noopener noreferrer">Apache 2.4 — name-based virtual hosts</a></li><li><a href="https://curl.se/docs/caextract.html" target="_blank" rel="noopener noreferrer">curl — official CA bundle</a></li></ul>
+<blockquote class="cgs3-callout guide-callout"><p>Official pages and available binaries change. Recheck release/support status and checksums when repeating the setup; do not treat archived PHP 7.4 as a supported production runtime.</p></blockquote>
+</section></article>
+      </div>
+    </section>
+  </main>
+  <footer class="cgs3-footer guide-footer">
+    <div class="guide-container text-center">
+      <a class="cgs3-brand d-inline-flex" href="index.html"><img src="assets/img/speedlink3-logo.png" alt="Speedlink3 AI Technologies" width="150" height="48" loading="lazy"><span>XAMPP Multi-PHP Setup 2026</span></a>
+      <p class="text-muted small mt-3">Speedlink3 AI Technologies-এর স্থানীয় development tutorial.</p>
+      <p class="text-white small"><strong>Speedlink3 AI Technologies | Google Search AI | Gemini | GitHub Copilot | GitHub</strong></p>
+      <nav class="guide-footer-links" aria-label="Related guides">
+        <a href="index.html">টিউটোরিয়াল পোর্টাল</a><a href="s3server-en.html" hreflang="en">English</a><a href="s3server-bn.html" hreflang="bn-BD">বাংলা</a><a href="s3server-bn.md" download>Markdown source</a><a href="LICENSE">MIT License</a>
+      </nav>
+      <div class="cgs3-credits-banner guide-credits">&copy; 2026 Speedlink3 AI Technologies &middot; MIT License &middot; Apache 2.4 &middot; PHP FastCGI</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

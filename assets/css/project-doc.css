@@ -1,0 +1,176 @@
+/* CGS3 Project Microsite & Documentation System V1.1 */
+
+.doc-layout {
+  display: flex;
+  gap: 32px;
+  position: relative;
+  padding: 40px 0;
+}
+
+.doc-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 90px;
+  height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding-right: 16px;
+}
+
+.doc-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-sidebar-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-left: 12px;
+}
+
+.doc-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+}
+
+.doc-nav-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: var(--cgs3-radius-sm);
+  color: var(--cgs3-text-muted);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: var(--cgs3-transition);
+  border-left: 3px solid transparent;
+}
+
+.doc-nav-item a:hover {
+  color: #ffffff;
+  background: var(--cgs3-surface);
+}
+
+.doc-nav-item a.active {
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.14);
+  border-left-color: var(--cgs3-primary);
+  font-weight: 600;
+}
+
+/* Callout Boxes */
+.cgs3-callout {
+  padding: 20px 24px;
+  border-radius: var(--cgs3-radius-sm);
+  margin: 24px 0;
+  border-left: 4px solid var(--cgs3-primary);
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.cgs3-callout-warning {
+  border-left-color: var(--cgs3-warning);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.cgs3-callout-success {
+  border-left-color: var(--cgs3-success);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.cgs3-callout-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Data Tables & Testing Matrices */
+.cgs3-table-wrapper {
+  background: var(--cgs3-surface);
+  border: 1px solid var(--cgs3-surface-border);
+  border-radius: var(--cgs3-radius);
+  overflow-x: auto;
+  margin: 24px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cgs3-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  color: var(--cgs3-text-main);
+  font-size: 0.94rem;
+}
+
+.cgs3-table th {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--cgs3-surface-border);
+  color: #f1f5f9;
+}
+
+.cgs3-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+  color: var(--cgs3-text-muted);
+}
+
+.cgs3-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cgs3-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--cgs3-text-main);
+}
+
+/* Breadcrumbs */
+.cgs3-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--cgs3-text-muted);
+  margin-bottom: 24px;
+}
+
+.cgs3-breadcrumb a {
+  color: var(--cgs3-text-muted);
+  text-decoration: none;
+  transition: var(--cgs3-transition);
+}
+
+.cgs3-breadcrumb a:hover {
+  color: var(--cgs3-primary);
+}
+
+.cgs3-breadcrumb-separator {
+  color: var(--cgs3-text-dim);
+}
+
+/* Mobile responsive doc sidebar */
+@media (max-width: 991.98px) {
+  .doc-layout {
+    flex-direction: column;
+  }
+  .doc-sidebar {
+    width: 100%;
+    position: static;
+    height: auto;
+    border-bottom: 1px solid var(--cgs3-surface-border);
+    padding-bottom: 20px;
+  }
+}

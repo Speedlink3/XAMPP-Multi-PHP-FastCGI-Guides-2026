@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>XAMPP Multi-PHP FastCGI Guide — PHP 7.4 &amp; 8.5 on Windows</title>
+  <meta name="title" content="XAMPP Multi-PHP FastCGI Guide — PHP 7.4 &amp; 8.5 on Windows">
+  <meta name="description" content="Step-by-step Windows XAMPP guide to install PHP 7.4 and PHP 8.5 side-by-side, configure Apache mod_proxy_fcgi, manage FastCGI safely, and verify each virtual host.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <!-- Replace local .cot canonical and OG URLs with final public URLs before publication. -->
+  <link rel="canonical" href="http://s3s85.cot/s3server-en.html">
+  <link rel="alternate" hreflang="en" href="http://s3s85.cot/s3server-en.html">
+  <link rel="alternate" hreflang="bn-BD" href="http://s3s85.cot/s3server-bn.html">
+  <link rel="alternate" hreflang="x-default" href="http://s3s85.cot/s3server-en.html">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:site_name" content="CGS3 AI | Speedlink3 AI Technologies">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://s3s85.cot/s3server-en.html">
+  <meta property="og:title" content="XAMPP Multi-PHP FastCGI Setup — Complete Developer Guide">
+  <meta property="og:description" content="A complete, practical tutorial for PHP 7.4 and PHP 8.5 FastCGI on Windows XAMPP, including Apache vhosts, safe start/stop scripts, CLI checks, and troubleshooting.">
+  <meta property="og:image" content="http://s3s85.cot/assets/img/og-banner-1200x675.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="XAMPP Multi-PHP FastCGI Setup 2026 developer guide">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="http://s3s85.cot/s3server-en.html">
+  <meta name="twitter:title" content="XAMPP Multi-PHP FastCGI Setup — Complete Developer Guide">
+  <meta name="twitter:description" content="A complete, practical tutorial for PHP 7.4 and PHP 8.5 FastCGI on Windows XAMPP, including Apache vhosts, safe start/stop scripts, CLI checks, and troubleshooting.">
+  <meta name="twitter:image" content="http://s3s85.cot/assets/img/og-banner-1200x675.png">
+  <meta name="twitter:image:alt" content="XAMPP Multi-PHP FastCGI Setup 2026 developer guide">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-logo.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cgs3.speedlink3.net/#organization",
+      "name": "Speedlink3 AI Technologies",
+      "alternateName": "Speedlink3",
+      "url": "https://www.speedlink3.net/",
+      "logo": "https://cgs3.speedlink3.net/assets/images/cgs3-avatar.webp",
+      "sameAs": [
+        "https://github.com/Speedlink3",
+        "https://github.com/ChatGPT-GURU-Speedlink3-AI"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cgs3.speedlink3.net/#website",
+      "url": "https://cgs3.speedlink3.net/",
+      "name": "CGS3 AI",
+      "description": "Universal Community Portal for Open Collaboration and Verifiable Engineering",
+      "publisher": {
+        "@id": "https://cgs3.speedlink3.net/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "http://s3s85.cot/s3server-en.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://s3s85.cot/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "XAMPP Multi-PHP FastCGI Setup 2026",
+          "item": "http://s3s85.cot/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Developer Guide — English",
+          "item": "http://s3s85.cot/s3server-en.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "http://s3s85.cot/s3server-en.html#article",
+      "headline": "XAMPP Multi-PHP FastCGI Setup 2026",
+      "description": "Step-by-step Windows XAMPP guide to install PHP 7.4 and PHP 8.5 side-by-side, configure Apache mod_proxy_fcgi, manage FastCGI safely, and verify each virtual host.",
+      "url": "http://s3s85.cot/s3server-en.html",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://cgs3.speedlink3.net/#website"
+      },
+      "author": {
+        "@id": "https://cgs3.speedlink3.net/#organization"
+      },
+      "publisher": {
+        "@id": "https://cgs3.speedlink3.net/#organization"
+      },
+      "image": "http://s3s85.cot/assets/img/og-banner-1200x675.png"
+    }
+  ]
+}</script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <link rel="stylesheet" href="assets/css/project-doc.css">
+  <link rel="stylesheet" href="assets/css/guide-page.css">
+  <script src="assets/js/doc-nav.js" defer></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg cgs3-navbar guide-navbar">
+    <div class="container guide-nav">
+      <a class="cgs3-brand guide-brand" href="index.html" aria-label="XAMPP Multi-PHP tutorial portal">
+        <img src="assets/img/icon-logo.png" alt="XAMPP Multi-PHP FastCGI logo" width="42" height="42">
+        <span>XAMPP Multi-PHP</span>
+      </a>
+      <button class="cgs3-mobile-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#guideMobileNav" aria-controls="guideMobileNav" aria-label="Open navigation menu">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse d-none d-lg-flex" id="guideDesktopNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="index.html">Tutorial portal</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="#guide-content">Contents</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link active" href="s3server-en.html" hreflang="en" aria-current="page">English</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="s3server-bn.html" hreflang="bn-BD">বাংলা</a></li>
+          <li class="nav-item"><a class="nav-link cgs3-nav-link" href="s3server-en.md" download>Markdown source</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="offcanvas offcanvas-end cgs3-offcanvas d-lg-none" tabindex="-1" id="guideMobileNav" aria-labelledby="guideMobileNavLabel">
+    <div class="cgs3-offcanvas-header">
+      <div class="d-flex align-items-center gap-2" id="guideMobileNavLabel">
+        <img src="assets/img/icon-logo.png" alt="" width="36" height="36" class="rounded">
+        <span class="fw-bold text-white fs-5">XAMPP Multi-PHP</span>
+      </div>
+      <button type="button" class="btn-close-cgs3" data-bs-dismiss="offcanvas" aria-label="Close navigation">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="cgs3-offcanvas-body">
+      <div class="cgs3-drawer-section-title">Navigation</div>
+      <a class="cgs3-drawer-link" href="index.html"><i data-lucide="home" aria-hidden="true"></i><span>Tutorial portal</span></a>
+      <a class="cgs3-drawer-link" href="#guide-content"><i data-lucide="list" aria-hidden="true"></i><span>Guide contents</span></a>
+      <div class="cgs3-drawer-section-title mt-3">Guides and source</div>
+      <a class="cgs3-drawer-link active" href="s3server-en.html" hreflang="en" aria-current="page"><i data-lucide="book-open" aria-hidden="true"></i><span>English guide</span></a>
+      <a class="cgs3-drawer-link" href="s3server-bn.html" hreflang="bn-BD"><i data-lucide="languages" aria-hidden="true"></i><span>বাংলা গাইড</span></a>
+      <a class="cgs3-drawer-link" href="s3server-en.md" download><i data-lucide="file-code" aria-hidden="true"></i><span>Markdown source</span></a>
+    </div>
+  </div>
+  <main>
+    <section class="guide-page-heading">
+      <div class="guide-container">
+        <nav class="cgs3-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Tutorial portal</a><span class="cgs3-breadcrumb-separator">/</span>
+          <span class="text-white">Developer Guide</span><span class="cgs3-breadcrumb-separator">/</span><span>English</span>
+        </nav>
+        <h1 class="hero-title">XAMPP Multi-PHP FastCGI Setup 2026</h1>
+        <p class="hero-subtitle">Run PHP 7.4 and PHP 8.5 side-by-side on Windows XAMPP</p>
+        <div class="guide-meta"><span>Apache 2.4</span><span>PHP 7.4 · PHP 8.5</span><span>Updated 13 December 2026</span></div>
+      </div>
+    </section>
+    <section class="guide-container guide-layout">
+      <div class="doc-layout">
+        <aside class="doc-sidebar guide-sidebar" id="guide-toc">
+          <div class="doc-sidebar-title">Guide Sections</div>
+          <ul class="doc-nav-list"><li class="doc-nav-item"><a class="guide-toc-link" href="#1-security-and-support-status">1. Security and support status</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#2-how-the-components-fit-together">2. How the components fit together</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#host-to-php-mapping-in-the-tested-setup">Host-to-PHP mapping in the tested setup</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#3-download-and-install-xampp">3. Download and install XAMPP</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#4-install-php-7-4-and-php-8-5-in-separate-directories">4. Install PHP 7.4 and PHP 8.5 in separate directories</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#4-1-download-official-windows-builds">4.1 Download official Windows builds</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#4-2-extract-each-version">4.2 Extract each version</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#4-3-give-each-php-version-its-own-php-ini">4.3 Give each PHP version its own <code class="text-info">php.ini</code></a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#4-4-extensions-and-ca-certificates">4.4 Extensions and CA certificates</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#4-5-verify-the-cli-and-ini-paths">4.5 Verify the CLI and ini paths</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#5-apache-modules-include-order-and-local-host-names">5. Apache modules, include order, and local host names</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#5-1-enable-the-proxy-modules">5.1 Enable the proxy modules</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#5-2-edit-the-windows-hosts-file">5.2 Edit the Windows hosts file</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#6-create-demo-projects-outside-htdocs-and-takenolizer-app">6. Create demo projects outside <code class="text-info">htdocs</code> and <code class="text-info">takenolizer-app</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#7-copy-paste-httpd-vhosts-conf-example">7. Copy-paste <code class="text-info">httpd-vhosts.conf</code> example</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#7-1-why-the-trailing-slash-and-scriptfilename-matter">7.1 Why the trailing slash and <code class="text-info">SCRIPT_FILENAME</code> matter</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#7-2-map-the-existing-domains">7.2 Map the existing domains</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#7-3-optional-https-demo-vhost">7.3 Optional HTTPS demo vhost</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#8-phpmyadmin-and-localhost">8. phpMyAdmin and <code class="text-info">localhost</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#9-copy-paste-management-script-start-all-xampp-bat">9. Copy-paste management script: <code class="text-info">start-all-xampp.bat</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#10-copy-paste-safe-shutdown-stop-all-xampp-bat">10. Copy-paste safe shutdown: <code class="text-info">stop-all-xampp.bat</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#11-hidden-launchers-and-windows-auto-start">11. Hidden launchers and Windows auto-start</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#start-automatically-at-user-logon">Start automatically at user logon</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#12-start-port-php-version-and-http-checks">12. Start, port, PHP version, and HTTP checks</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#12-1-validate-apache-syntax-and-virtual-hosts">12.1 Validate Apache syntax and virtual hosts</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#12-2-check-listening-ports-and-process-windows">12.2 Check listening ports and process windows</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#12-3-probe-individual-ports">12.3 Probe individual ports</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#12-4-use-a-temporary-php-probe">12.4 Use a temporary PHP probe</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#13-troubleshooting">13. Troubleshooting</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#ah00526-or-a-syntax-error"><code class="text-info">AH00526</code> or a syntax error</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#http-503-connection-refused-or-proxy-errors">HTTP 503, connection refused, or proxy errors</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#no-input-file-specified"><code class="text-info">No input file specified</code></a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#the-wrong-php-version-is-serving-a-site">The wrong PHP version is serving a site</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#extension-warnings-or-missing-dlls">Extension warnings or missing DLLs</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#phpmyadmin-returns-http-403">phpMyAdmin returns HTTP 403</a></li>
+<li class="doc-nav-item guide-toc-h3"><a class="guide-toc-link" href="#httpd-exe--k-stop-says-no-service-is-installed"><code class="text-info">httpd.exe -k stop</code> says no service is installed</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#14-rules-for-htaccess">14. Rules for <code class="text-info">.htaccess</code></a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#15-release-checklist">15. Release checklist</a></li>
+<li class="doc-nav-item"><a class="guide-toc-link" href="#official-references">Official references</a></li></ul>
+        </aside>
+        <article class="doc-content guide-content" id="guide-content"><p>This guide documents a working Windows XAMPP arrangement in which Apache 2.4 routes each virtual host to a separate PHP FastCGI listener. It covers the installation path, PHP binaries and <code class="text-info">php.ini</code> files, Apache modules, name resolution, sample virtual hosts outside <code class="text-info">htdocs</code> and <code class="text-info">takenolizer-app</code>, phpMyAdmin, hidden start/stop scripts, automatic startup, CLI checks, live HTTP probes, and common repairs.</p>
+<blockquote class="cgs3-callout guide-callout"><p><strong>Tested workspace snapshot (13 December 2026):</strong> Windows, <code class="text-info">C:\xampp</code>, Apache 2.4.65, XAMPP's default PHP 8.5.12, PHP 7.4.33 FastCGI at <code class="text-info">127.0.0.1:9074</code>, and PHP 8.5.13 FastCGI at <code class="text-info">127.0.0.1:9085</code>. The tested hosts include <code class="text-info">takenolizer.local</code>, <code class="text-info">s3test.cot</code>, <code class="text-info">aibm.cot</code>, <code class="text-info">s3s85.cot</code>, <code class="text-info">s3s74.cot</code>, and <code class="text-info">localhost/phpmyadmin</code>.</p></blockquote>
+<p>This is a local development guide, not a production deployment recipe.</p>
+<section class="guide-section" aria-labelledby="1-security-and-support-status">
+<h2 id="1-security-and-support-status">1. Security and support status</h2>
+<ul class="mb-4"><li>PHP 7.4.33 is the final PHP 7.4 release. PHP 7.4 reached end of life on 28 November 2022. Retain it only for legacy compatibility, bind it to loopback, and do not expose it to the internet or an untrusted LAN.</li><li>PHP 8.5 remains supported. As of the date above, PHP 8.6 is also listed as a supported branch; this project intentionally documents the installed PHP 8.5.13 runtime.</li><li>XAMPP and PHP download versions change. Check the official release page, checksums, bundled Apache version, compiler runtime, and support status when downloading.</li><li>Bind FastCGI to <code class="text-info">127.0.0.1</code>, not <code class="text-info">0.0.0.0</code>. Do not configure Apache as an open proxy.</li><li>Do not expose the XAMPP root, phpMyAdmin, or a default MariaDB/MySQL root account to the public internet.</li></ul>
+<p>References: <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">PHP supported versions</a>, <a href="https://www.php.net/eol.php" target="_blank" rel="noopener noreferrer">PHP end-of-life releases</a>, and the <a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">XAMPP Windows security FAQ</a>.</p>
+</section>
+<section class="guide-section" aria-labelledby="2-how-the-components-fit-together">
+<h2 id="2-how-the-components-fit-together">2. How the components fit together</h2>
+<div class="cgs3-table-wrapper"><table class="cgs3-table"><thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Apache <code class="text-info">mod_proxy</code></td><td>Provides Apache's proxy infrastructure</td><td>Apache 2.4</td></tr><tr><td>Apache <code class="text-info">mod_proxy_fcgi</code></td><td>Forwards matching PHP requests over FastCGI</td><td><code class="text-info">mod_proxy_fcgi.so</code></td></tr><tr><td><code class="text-info">php-cgi.exe</code></td><td>Executes PHP requests; Apache does not start it automatically</td><td>PHP 7.4 or PHP 8.5</td></tr><tr><td>PHP 7.4 listener</td><td>Legacy application's backend</td><td><code class="text-info">127.0.0.1:9074</code></td></tr><tr><td>PHP 8.5 listener</td><td>Current application's backend</td><td><code class="text-info">127.0.0.1:9085</code></td></tr><tr><td>XAMPP default PHP</td><td>Handles XAMPP pages or any PHP route not assigned to a FastCGI host</td><td><code class="text-info">C:\xampp\php</code></td></tr><tr><td>Windows hosts file</td><td>Resolves local development names to this PC</td><td><code class="text-info">127.0.0.1</code></td></tr></tbody></table></div>
+<p><code class="text-info">mod_proxy_fcgi</code> forwards requests but does not manage or launch the FastCGI application process. Start <code class="text-info">php-cgi.exe</code> independently and keep it available while Apache is serving requests. See Apache's official <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html" target="_blank" rel="noopener noreferrer">mod_proxy_fcgi documentation</a>.</p>
+<h3 id="host-to-php-mapping-in-the-tested-setup">Host-to-PHP mapping in the tested setup</h3>
+<div class="cgs3-table-wrapper"><table class="cgs3-table"><thead><tr><th scope="col">Host</th><th scope="col">Protocol</th><th scope="col">PHP runtime</th></tr></thead><tbody><tr><td><code class="text-info">takenolizer.local</code></td><td>HTTP and HTTPS</td><td>PHP 8.5.13</td></tr><tr><td><code class="text-info">s3test.cot</code>, <code class="text-info">www.s3test.cot</code></td><td>HTTP</td><td>PHP 8.5.13</td></tr><tr><td><code class="text-info">aibm.cot</code>, <code class="text-info">www.aibm.cot</code></td><td>HTTP</td><td>PHP 7.4.33</td></tr><tr><td><code class="text-info">s3s85.cot</code>, <code class="text-info">www.s3s85.cot</code></td><td>HTTP</td><td>PHP 8.5.13</td></tr><tr><td><code class="text-info">s3s74.cot</code>, <code class="text-info">www.s3s74.cot</code></td><td>HTTP</td><td>PHP 7.4.33</td></tr><tr><td><code class="text-info">localhost</code></td><td>HTTP</td><td>XAMPP's default PHP; <code class="text-info">/phpmyadmin/</code> is local-only</td></tr></tbody></table></div>
+</section>
+<section class="guide-section" aria-labelledby="3-download-and-install-xampp">
+<h2 id="3-download-and-install-xampp">3. Download and install XAMPP</h2>
+<ol class="mb-4"><li>Download the Windows installer or archive from the <a href="https://www.apachefriends.org/download.html" target="_blank" rel="noopener noreferrer">official Apache Friends download page</a>. The official <a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">Windows FAQ</a> describes installer and archive setup.</li><li>Use <code class="text-info">C:\xampp</code> if possible. Do not overwrite an existing XAMPP installation without first backing up databases, applications, and Apache/PHP configuration.</li><li>Install or start Apache, the XAMPP PHP runtime, phpMyAdmin, MariaDB, and the XAMPP Control Panel. Check for port conflicts before proceeding.</li><li>Administrator privileges may be needed for service installation or editing protected system files.</li><li>Choose one process-management method. Do not start Apache/MySQL in the Control Panel and then launch another copy with the custom scripts.</li></ol>
+<p>XAMPP may package MariaDB in place of Oracle MySQL. The familiar <code class="text-info">mysqld.exe</code> and <code class="text-info">mysqladmin.exe</code> tools may still be used. The <a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">XAMPP FAQ</a> explains this packaging change.</p>
+</section>
+<section class="guide-section" aria-labelledby="4-install-php-7-4-and-php-8-5-in-separate-directories">
+<h2 id="4-install-php-7-4-and-php-8-5-in-separate-directories">4. Install PHP 7.4 and PHP 8.5 in separate directories</h2>
+<h3 id="4-1-download-official-windows-builds">4.1 Download official Windows builds</h3>
+<ul class="mb-4"><li>Current PHP Windows builds: <a href="https://windows.php.net/download/" target="_blank" rel="noopener noreferrer">windows.php.net/download</a>.</li><li>Older PHP releases: <a href="https://windows.php.net/downloads/releases/archives/" target="_blank" rel="noopener noreferrer">official Windows release archive</a>.</li><li>Installation and build-type guidance: <a href="https://www.php.net/manual/en/install.windows.manual.php" target="_blank" rel="noopener noreferrer">PHP manual — Windows binaries</a>.</li></ul>
+<p>The tested versions are PHP 7.4.33 and PHP 8.5.13. Their archive names are commonly similar to:</p>
+<ul class="mb-4"><li><code class="text-info">php-7.4.33-Win32-vc15-x64.zip</code></li><li><code class="text-info">php-8.5.13-Win32-vs17-x64.zip</code></li></ul>
+<p>Confirm the exact name and package on the official archive page before downloading. Select the correct architecture, compiler/runtime, and build type. PHP's Windows manual notes that official builds require a compatible Microsoft Visual C++ runtime. If the PHP executable reports a missing runtime DLL, install the matching x64 <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/" target="_blank" rel="noopener noreferrer">Microsoft Visual C++ Redistributable</a>.</p>
+<p><strong>Thread-Safe (TS) and Non-Thread-Safe (NTS):</strong> PHP's Windows manual generally recommends NTS builds for FastCGI and TS builds for Apache <code class="text-info">mod_php</code>. The PHP 7.4 and 8.5 binaries already present in this tested workspace report <code class="text-info">PHP_ZTS=1</code>, yet their <code class="text-info">php-cgi.exe</code> processes were verified serving FastCGI requests. For a fresh installation, follow the current PHP manual's NTS recommendation. Do not swap an existing TS build for NTS without checking extension compatibility and retesting every site.</p>
+<h3 id="4-2-extract-each-version">4.2 Extract each version</h3>
+<p>Extract the contents directly into separate folders:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">C:\xampp\php74\
+C:\xampp\php85\
+</code></pre></div>
+<p>Do not leave an extra nested version folder such as <code class="text-info">C:\xampp\php74\php-7.4.33\</code>. Each target folder should directly contain <code class="text-info">php.exe</code>, <code class="text-info">php-cgi.exe</code>, <code class="text-info">php.ini-development</code>, <code class="text-info">php.ini-production</code>, and <code class="text-info">ext\</code>.</p>
+<p>Create writable temporary and log directories in PowerShell:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">New-Item -ItemType Directory -Force `
+  C:\xampp\php74\tmp, C:\xampp\php74\logs, `
+  C:\xampp\php85\tmp, C:\xampp\php85\logs, `
+  C:\xampp\tmp | Out-Null
+</code></pre></div>
+<h3 id="4-3-give-each-php-version-its-own-php-ini">4.3 Give each PHP version its own <code class="text-info">php.ini</code></h3>
+<p>Create independent configuration files. Do not use the default <code class="text-info">C:\xampp\php\php.ini</code> as the active ini for PHP 7.4 or PHP 8.5.</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Copy-Item C:\xampp\php74\php.ini-development C:\xampp\php74\php.ini
+Copy-Item C:\xampp\php85\php.ini-development C:\xampp\php85\php.ini
+</code></pre></div>
+<p>Example settings for <code class="text-info">C:\xampp\php74\php.ini</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">INI</span><pre><code class="language-ini">extension_dir = "C:\xampp\php74\ext"
+sys_temp_dir = "C:\xampp\php74\tmp"
+upload_tmp_dir = "C:\xampp\php74\tmp"
+error_log = "C:\xampp\php74\logs\php_error.log"
+session.save_path = "C:\xampp\php74\tmp"
+date.timezone = "Asia/Dhaka"
+max_execution_time = 600
+max_input_time = 600
+max_input_vars = 3000
+memory_limit = 256M
+post_max_size = 64M
+upload_max_filesize = 64M
+</code></pre></div>
+<p>Use the equivalent PHP 8.5 paths in <code class="text-info">C:\xampp\php85\php.ini</code>. Tune resource limits for the application; they are not universal requirements. For larger uploads, <code class="text-info">post_max_size</code> should be slightly higher than <code class="text-info">upload_max_filesize</code>.</p>
+<h3 id="4-4-extensions-and-ca-certificates">4.4 Extensions and CA certificates</h3>
+<p>Enable only extensions whose DLLs are present in that version's <code class="text-info">ext\</code> directory. Extension names may differ by PHP release: the tested PHP 7.4 configuration uses <code class="text-info">gd2</code>, while PHP 8.x generally uses <code class="text-info">gd</code>. Avoid duplicate active <code class="text-info">extension=</code> lines.</p>
+<p>Typical database/web extensions, if required by the application:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">INI</span><pre><code class="language-ini">extension=curl
+extension=fileinfo
+extension=mbstring
+extension=mysqli
+extension=openssl
+extension=pdo_mysql
+</code></pre></div>
+<p>For GD, follow the shipped <code class="text-info">php.ini</code> and DLL name for that exact build. Add <code class="text-info">zend_extension=opcache</code> only once and only when the matching OpCache DLL is present.</p>
+<p>If PHP/curl needs an explicit CA bundle, download the real bundle from curl's official endpoint. Do not save the curl homepage HTML as <code class="text-info">cacert.pem</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">New-Item -ItemType Directory -Force C:\xampp\php74\extras\ssl,
+  C:\xampp\php85\extras\ssl | Out-Null
+curl.exe --fail --location https://curl.se/ca/cacert.pem `
+  --output C:\xampp\php74\extras\ssl\cacert.pem
+curl.exe --fail --location https://curl.se/ca/cacert.pem `
+  --output C:\xampp\php85\extras\ssl\cacert.pem
+</code></pre></div>
+<p>Set each PHP version's own paths:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">INI</span><pre><code class="language-ini">curl.cainfo = "C:\xampp\php74\extras\ssl\cacert.pem"
+openssl.cafile = "C:\xampp\php74\extras\ssl\cacert.pem"
+</code></pre></div>
+<p>Use the PHP 8.5 directory in its ini. curl's <a href="https://curl.se/docs/caextract.html" target="_blank" rel="noopener noreferrer">official CA extract page</a> publishes bundle details and hashes.</p>
+<h3 id="4-5-verify-the-cli-and-ini-paths">4.5 Verify the CLI and ini paths</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">&amp; C:\xampp\php74\php.exe -v
+&amp; C:\xampp\php85\php.exe -v
+&amp; C:\xampp\php\php.exe -v
+
+&amp; C:\xampp\php74\php.exe --ini
+&amp; C:\xampp\php85\php.exe --ini
+&amp; C:\xampp\php74\php.exe -m
+&amp; C:\xampp\php85\php.exe -m
+</code></pre></div>
+<p>Expect PHP 7.4.33 and PHP 8.5.13, with each <code class="text-info">Loaded Configuration File</code> pointing to its own ini. <code class="text-info">php.exe -v</code> checks the CLI runtime only; it does not prove that FastCGI is listening or that Apache routes a site correctly.</p>
+</section>
+<section class="guide-section" aria-labelledby="5-apache-modules-include-order-and-local-host-names">
+<h2 id="5-apache-modules-include-order-and-local-host-names">5. Apache modules, include order, and local host names</h2>
+<h3 id="5-1-enable-the-proxy-modules">5.1 Enable the proxy modules</h3>
+<p>In <code class="text-info">C:\xampp\apache\conf\httpd.conf</code>, verify that these lines are active and appear only once:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">LoadModule proxy_module modules/mod_proxy.so
+LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so
+</code></pre></div>
+<p>Ensure the virtual-host file is included:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">Include conf/extra/httpd-vhosts.conf
+</code></pre></div>
+<p>For HTTPS, the SSL module and <code class="text-info">Include conf/extra/httpd-ssl.conf</code> must also be active. XAMPP's PHP and phpMyAdmin aliases are normally configured in <code class="text-info">httpd-xampp.conf</code>; do not add duplicate aliases or duplicate <code class="text-info">Include</code> directives.</p>
+<p>The tested XAMPP configuration has both proxy modules loaded and includes <code class="text-info">httpd-vhosts.conf</code>. See Apache's official <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy.html" target="_blank" rel="noopener noreferrer">mod_proxy</a> and <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html" target="_blank" rel="noopener noreferrer">mod_proxy_fcgi</a> documentation.</p>
+<h3 id="5-2-edit-the-windows-hosts-file">5.2 Edit the Windows hosts file</h3>
+<p>Open an editor as Administrator and edit:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">C:\Windows\System32\drivers\etc\hosts
+</code></pre></div>
+<p>Example entries:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">127.0.0.1  demo74.test
+127.0.0.1  www.demo74.test
+127.0.0.1  demo85.test
+127.0.0.1  www.demo85.test
+127.0.0.1  takenolizer.local
+127.0.0.1  s3test.cot
+127.0.0.1  www.s3test.cot
+127.0.0.1  aibm.cot
+127.0.0.1  www.aibm.cot
+127.0.0.1  s3s85.cot
+127.0.0.1  www.s3s85.cot
+127.0.0.1  s3s74.cot
+127.0.0.1  www.s3s74.cot
+</code></pre></div>
+<p><code class="text-info">localhost</code> is normally already defined; check before adding another entry:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Resolve-DnsName demo74.test
+ping.exe -n 1 demo74.test
+</code></pre></div>
+<p>The hosts file affects only this PC. Apache must also have matching <code class="text-info">ServerName</code>/<code class="text-info">ServerAlias</code> entries. Apache's <a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html" target="_blank" rel="noopener noreferrer">name-based virtual-host documentation</a> explains that an unmatched hostname uses the first matching virtual host.</p>
+</section>
+<section class="guide-section" aria-labelledby="6-create-demo-projects-outside-htdocs-and-takenolizer-app">
+<h2 id="6-create-demo-projects-outside-htdocs-and-takenolizer-app">6. Create demo projects outside <code class="text-info">htdocs</code> and <code class="text-info">takenolizer-app</code></h2>
+<p>The examples use <code class="text-info">C:\xampp\sites\</code>, separate from both <code class="text-info">htdocs</code> and <code class="text-info">takenolizer-app</code>.</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">New-Item -ItemType Directory -Force `
+  C:\xampp\sites\demo74\public, `
+  C:\xampp\sites\demo85\public | Out-Null
+
+@'
+&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+echo 'Project: demo74', PHP_EOL;
+echo 'PHP: ', PHP_VERSION, PHP_EOL;
+echo 'SAPI: ', PHP_SAPI, PHP_EOL;
+'@ | Set-Content C:\xampp\sites\demo74\public\index.php -Encoding ASCII
+
+@'
+&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+echo 'Project: demo85', PHP_EOL;
+echo 'PHP: ', PHP_VERSION, PHP_EOL;
+echo 'SAPI: ', PHP_SAPI, PHP_EOL;
+'@ | Set-Content C:\xampp\sites\demo85\public\index.php -Encoding ASCII
+</code></pre></div>
+<p><code class="text-info">demo74\public\index.php</code> should report PHP 7.4; <code class="text-info">demo85\public\index.php</code> should report PHP 8.5.</p>
+</section>
+<section class="guide-section" aria-labelledby="7-copy-paste-httpd-vhosts-conf-example">
+<h2 id="7-copy-paste-httpd-vhosts-conf-example">7. Copy-paste <code class="text-info">httpd-vhosts.conf</code> example</h2>
+<p>Back up <code class="text-info">C:\xampp\apache\conf\extra\httpd-vhosts.conf</code> first. Merge and adapt the example; do not blindly replace a live configuration or add duplicate virtual hosts for existing names.</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache"># Reject unknown HTTP hosts instead of falling through to a PHP handler.
+&lt;VirtualHost *:80&gt;
+    ServerName default.invalid
+    &lt;Location /&gt;
+        Require all denied
+    &lt;/Location&gt;
+&lt;/VirtualHost&gt;
+
+# Reject unknown HTTPS hosts as well.
+&lt;VirtualHost *:443&gt;
+    ServerName default.invalid
+    SSLEngine on
+    SSLCertificateFile "C:/xampp/apache/conf/ssl.crt/server.crt"
+    SSLCertificateKeyFile "C:/xampp/apache/conf/ssl.key/server.key"
+    &lt;Location /&gt;
+        Require all denied
+    &lt;/Location&gt;
+&lt;/VirtualHost&gt;
+
+# Keep localhost explicit so the rejecting default does not block phpMyAdmin.
+&lt;VirtualHost *:80&gt;
+    ServerName localhost
+    DocumentRoot "C:/xampp/htdocs"
+    &lt;Directory "C:/xampp/htdocs"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require local
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;
+
+# PHP 7.4 project, outside htdocs and takenolizer-app.
+&lt;VirtualHost *:80&gt;
+    ServerName demo74.test
+    ServerAlias www.demo74.test
+    DocumentRoot "C:/xampp/sites/demo74/public"
+
+    &lt;Directory "C:/xampp/sites/demo74/public"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        DirectoryIndex index.php
+        Require local
+    &lt;/Directory&gt;
+
+    ProxyFCGISetEnvIf "true" SCRIPT_FILENAME "C:/xampp/sites/demo74/public%{reqenv:SCRIPT_NAME}"
+    &lt;FilesMatch "\.php$"&gt;
+        SetHandler "proxy:fcgi://127.0.0.1:9074/"
+    &lt;/FilesMatch&gt;
+
+    ErrorLog "C:/xampp/apache/logs/demo74-error.log"
+    CustomLog "C:/xampp/apache/logs/demo74-access.log" combined
+&lt;/VirtualHost&gt;
+
+# PHP 8.5 project with its own document root and listener.
+&lt;VirtualHost *:80&gt;
+    ServerName demo85.test
+    ServerAlias www.demo85.test
+    DocumentRoot "C:/xampp/sites/demo85/public"
+
+    &lt;Directory "C:/xampp/sites/demo85/public"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        DirectoryIndex index.php
+        Require local
+    &lt;/Directory&gt;
+
+    ProxyFCGISetEnvIf "true" SCRIPT_FILENAME "C:/xampp/sites/demo85/public%{reqenv:SCRIPT_NAME}"
+    &lt;FilesMatch "\.php$"&gt;
+        SetHandler "proxy:fcgi://127.0.0.1:9085/"
+    &lt;/FilesMatch&gt;
+
+    ErrorLog "C:/xampp/apache/logs/demo85-error.log"
+    CustomLog "C:/xampp/apache/logs/demo85-access.log" combined
+&lt;/VirtualHost&gt;
+</code></pre></div>
+<h3 id="7-1-why-the-trailing-slash-and-scriptfilename-matter">7.1 Why the trailing slash and <code class="text-info">SCRIPT_FILENAME</code> matter</h3>
+<ul class="mb-4"><li>Keep the slash at the end of the FastCGI handler: <code class="text-info">SetHandler "proxy:fcgi://127.0.0.1:9074/"</code>. In this setup, omitting it caused a malformed proxy target/DNS lookup error.</li><li>If PHP receives an incorrect disk path, it can return <code class="text-info">No input file specified</code>. <code class="text-info">ProxyFCGISetEnvIf</code> maps the document root and request script name to the Windows filesystem path. See Apache's <a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html#proxyfcgisetenvif" target="_blank" rel="noopener noreferrer"><code class="text-info">ProxyFCGISetEnvIf</code> documentation</a>.</li><li>The handler applies only to <code class="text-info">.php</code> files. A vhost without an explicit handler can fall back to XAMPP's global PHP module/default handler; a rejecting default vhost reduces that risk.</li><li><code class="text-info">Require local</code> is appropriate for local development. If LAN access is genuinely required, define a specific network and firewall policy rather than using <code class="text-info">Require all granted</code> indiscriminately.</li><li><code class="text-info">AllowOverride All</code> permits project <code class="text-info">.htaccess</code> rewrite rules. PHP <code class="text-info">php_value</code>/<code class="text-info">php_flag</code> directives intended for <code class="text-info">mod_php</code> are not FastCGI ini overrides; put PHP settings in the relevant version's <code class="text-info">php.ini</code>.</li></ul>
+<h3 id="7-2-map-the-existing-domains">7.2 Map the existing domains</h3>
+<p>The tested site-to-port mapping is:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache"># takenolizer.local: PHP 8.5 on HTTP and HTTPS
+SetHandler "proxy:fcgi://127.0.0.1:9085/"
+
+# s3test.cot and s3s85.cot: PHP 8.5
+SetHandler "proxy:fcgi://127.0.0.1:9085/"
+
+# aibm.cot and s3s74.cot: PHP 7.4
+SetHandler "proxy:fcgi://127.0.0.1:9074/"
+</code></pre></div>
+<p>Give each vhost its own <code class="text-info">DocumentRoot</code>, matching <code class="text-info">&lt;Directory&gt;</code>, and matching <code class="text-info">SCRIPT_FILENAME</code> mapping. Add <code class="text-info">ServerAlias www.example.test</code> only when that alias is required. The current <code class="text-info">takenolizer.local</code> configuration does not define <code class="text-info">www.takenolizer.local</code>; add it explicitly if needed.</p>
+<h3 id="7-3-optional-https-demo-vhost">7.3 Optional HTTPS demo vhost</h3>
+<p>Use this pattern only when Apache's SSL module and <code class="text-info">Listen 443</code> are active. The XAMPP sample certificate is self-signed and may not match the local hostname; do not use it as a trusted public certificate.</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">&lt;VirtualHost *:443&gt;
+    ServerName demo85.test
+    DocumentRoot "C:/xampp/sites/demo85/public"
+    SSLEngine on
+    SSLCertificateFile "C:/xampp/apache/conf/ssl.crt/server.crt"
+    SSLCertificateKeyFile "C:/xampp/apache/conf/ssl.key/server.key"
+
+    &lt;Directory "C:/xampp/sites/demo85/public"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        DirectoryIndex index.php
+        Require local
+    &lt;/Directory&gt;
+
+    ProxyFCGISetEnvIf "true" SCRIPT_FILENAME "C:/xampp/sites/demo85/public%{reqenv:SCRIPT_NAME}"
+    &lt;FilesMatch "\.php$"&gt;
+        SetHandler "proxy:fcgi://127.0.0.1:9085/"
+    &lt;/FilesMatch&gt;
+&lt;/VirtualHost&gt;
+</code></pre></div>
+</section>
+<section class="guide-section" aria-labelledby="8-phpmyadmin-and-localhost">
+<h2 id="8-phpmyadmin-and-localhost">8. phpMyAdmin and <code class="text-info">localhost</code></h2>
+<p>XAMPP's phpMyAdmin alias is normally configured in <code class="text-info">C:\xampp\apache\conf\extra\httpd-xampp.conf</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">APACHE</span><pre><code class="language-apache">Alias /phpmyadmin "C:/xampp/phpMyAdmin/"
+&lt;Directory "C:/xampp/phpMyAdmin"&gt;
+    AllowOverride AuthConfig
+    Require local
+&lt;/Directory&gt;
+</code></pre></div>
+<p>Keeping phpMyAdmin local-only is intentional. Open:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">http://localhost/phpmyadmin/
+</code></pre></div>
+<p>If the rejecting <code class="text-info">default.invalid</code> vhost receives an unmatched <code class="text-info">localhost</code> request, phpMyAdmin may return 403 even though its own directory has <code class="text-info">Require local</code>. Define an explicit <code class="text-info">ServerName localhost</code> vhost. Do not remove or duplicate XAMPP's phpMyAdmin Alias/Directory block.</p>
+<p><strong>For a 403:</strong> check <code class="text-info">httpd.exe -S</code> for the <code class="text-info">localhost</code> vhost, confirm the request comes from loopback, and check the Alias/<code class="text-info">Require local</code> rules in <code class="text-info">httpd-xampp.conf</code>. Do not make <code class="text-info">default.invalid</code> permissive to work around the issue.</p>
+</section>
+<section class="guide-section" aria-labelledby="9-copy-paste-management-script-start-all-xampp-bat">
+<h2 id="9-copy-paste-management-script-start-all-xampp-bat">9. Copy-paste management script: <code class="text-info">start-all-xampp.bat</code></h2>
+<p>Save this example as <code class="text-info">C:\xampp\start-all-xampp.bat</code>. It starts the two loopback FastCGI processes, checks listener readiness, validates Apache syntax, and starts Apache and MySQL/MariaDB in hidden windows. Component logs are written under <code class="text-info">C:\xampp\tmp\</code>.</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">BAT</span><pre><code class="language-bat">@echo off
+setlocal
+set "PHP_FCGI_MAX_REQUESTS=10000"
+
+call :startFastCgi 9074 "C:\xampp\php74\php-cgi.exe" "C:\xampp\php74\php.ini" "C:\xampp\tmp\php74-fastcgi.pid"
+if errorlevel 1 goto startup_failed
+set "PHP74_STARTED=1"
+
+call :startFastCgi 9085 "C:\xampp\php85\php-cgi.exe" "C:\xampp\php85\php.ini" "C:\xampp\tmp\php85-fastcgi.pid"
+if errorlevel 1 goto startup_failed
+set "PHP85_STARTED=1"
+
+"C:\xampp\apache\bin\httpd.exe" -t -f "C:\xampp\apache\conf\httpd.conf"
+if errorlevel 1 goto startup_failed
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $exe='C:\xampp\apache\bin\httpd.exe'; $existing=Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'httpd.exe' -and $_.ExecutablePath -ieq $exe } | Select-Object -First 1; if($existing) { Write-Host 'XAMPP Apache is already running' } else { $p=Start-Process -FilePath $exe -ArgumentList @('-d','C:\xampp\apache','-f','C:\xampp\apache\conf\httpd.conf') -WorkingDirectory 'C:\xampp\apache' -WindowStyle Hidden -PassThru -RedirectStandardOutput 'C:\xampp\tmp\httpd-start.out.log' -RedirectStandardError 'C:\xampp\tmp\httpd-start.err.log'; Start-Sleep -Seconds 2; $p.Refresh(); if($p.HasExited) { throw 'Apache exited during startup; inspect C:\xampp\apache\logs and C:\xampp\tmp\httpd-start.err.log' }; Write-Host ('Apache started (PID ' + $p.Id + ')') }"
+if errorlevel 1 goto startup_failed
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $exe='C:\xampp\mysql\bin\mysqld.exe'; $existing=Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'mysqld.exe' -and $_.ExecutablePath -ieq $exe } | Select-Object -First 1; if($existing) { Write-Host 'XAMPP MySQL is already running' } else { $p=Start-Process -FilePath $exe -ArgumentList @('--defaults-file=C:\xampp\mysql\bin\my.ini','--standalone') -WorkingDirectory 'C:\xampp' -WindowStyle Hidden -PassThru -RedirectStandardOutput 'C:\xampp\tmp\mysqld-start.out.log' -RedirectStandardError 'C:\xampp\tmp\mysqld-start.err.log'; Start-Sleep -Seconds 2; $p.Refresh(); if($p.HasExited) { throw 'MySQL exited during startup; inspect C:\xampp\mysql\data and C:\xampp\tmp\mysqld-start.err.log' }; Write-Host ('MySQL started (PID ' + $p.Id + ')') }"
+if errorlevel 1 goto startup_failed
+
+echo FastCGI, Apache and MySQL startup commands completed.
+exit /b 0
+
+:startup_failed
+if defined PHP74_STARTED call :stopManagedFastCgi 9074 "C:\xampp\php74\php-cgi.exe" "C:\xampp\tmp\php74-fastcgi.pid"
+if defined PHP85_STARTED call :stopManagedFastCgi 9085 "C:\xampp\php85\php-cgi.exe" "C:\xampp\tmp\php85-fastcgi.pid"
+echo XAMPP startup failed. Review the error above and component logs.
+exit /b 1
+
+:stopManagedFastCgi
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $port=[int]'%~1'; $exe='%~2'; $pidFile='%~3'; if(Test-Path -LiteralPath $pidFile) { $id=[int](Get-Content -LiteralPath $pidFile -Raw); $p=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $id); if($p -and $p.Name -ieq 'php-cgi.exe' -and $p.ExecutablePath -ieq $exe -and $p.CommandLine.Contains('127.0.0.1:' + $port)) { Stop-Process -Id $id -ErrorAction Stop; Remove-Item -LiteralPath $pidFile -Force; Write-Host ('Rolled back PHP FastCGI PID ' + $id) } else { Write-Warning ('PID file mismatch for port ' + $port + '; no process was terminated') } }"
+exit /b 0
+
+:startFastCgi
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $env:PHP_FCGI_MAX_REQUESTS='10000'; $port=[int]'%~1'; $exe='%~2'; $ini='%~3'; $pidFile='%~4'; if(!(Test-Path -LiteralPath $exe) -or !(Test-Path -LiteralPath $ini)) { throw ('Missing FastCGI executable or ini for port ' + $port) }; $listener=[System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback,$port); try { $listener.Start() } catch { throw ('Port 127.0.0.1:' + $port + ' is already in use') } finally { $listener.Stop() }; $p=Start-Process -FilePath $exe -ArgumentList @('-b',('127.0.0.1:' + $port),'-c',$ini) -WorkingDirectory (Split-Path $exe) -WindowStyle Hidden -PassThru -RedirectStandardOutput ('C:\xampp\tmp\php' + $port + '-fastcgi.out.log') -RedirectStandardError ('C:\xampp\tmp\php' + $port + '-fastcgi.err.log'); $ready=$false; for($i=0;$i -lt 20;$i++) { $client=[System.Net.Sockets.TcpClient]::new(); try { $client.Connect('127.0.0.1',$port); $ready=$true; break } catch { Start-Sleep -Milliseconds 250 } finally { $client.Close() } }; $p.Refresh(); if(!$ready -or $p.HasExited) { if(!$p.HasExited) { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue }; throw ('PHP FastCGI failed to listen on 127.0.0.1:' + $port + '; inspect C:\xampp\tmp startup logs') }; [System.IO.File]::WriteAllText($pidFile,[string]$p.Id); Write-Host ('PHP FastCGI listening on 127.0.0.1:' + $port + ' (PID ' + $p.Id + ')')"
+if errorlevel 1 exit /b 1
+exit /b 0
+</code></pre></div>
+</section>
+<section class="guide-section" aria-labelledby="10-copy-paste-safe-shutdown-stop-all-xampp-bat">
+<h2 id="10-copy-paste-safe-shutdown-stop-all-xampp-bat">10. Copy-paste safe shutdown: <code class="text-info">stop-all-xampp.bat</code></h2>
+<p>Save this as <code class="text-info">C:\xampp\stop-all-xampp.bat</code>. It requests a MySQL shutdown using <code class="text-info">mysqladmin</code> (assuming the local root account has no password), checks managed PHP PID files against the expected executable and port, and only targets Apache processes that match the XAMPP executable and configuration path.</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">BAT</span><pre><code class="language-bat">@echo off
+setlocal
+set "FAILED=0"
+
+"C:\xampp\mysql\bin\mysqladmin.exe" -u root shutdown
+if errorlevel 1 (
+    echo MySQL graceful shutdown failed. Check whether root requires a password.
+    set "FAILED=1"
+)
+
+"C:\xampp\apache\bin\httpd.exe" -k stop -d "C:\xampp\apache" -f "C:\xampp\apache\conf\httpd.conf"
+if errorlevel 1 (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $pidFile='C:\xampp\apache\logs\httpd.pid'; $exe='C:\xampp\apache\bin\httpd.exe'; $config='-f C:\xampp\apache\conf\httpd.conf'; if(!(Test-Path -LiteralPath $pidFile)) { throw 'Apache stop failed and no Apache PID file exists' }; $id=[int](Get-Content -LiteralPath $pidFile -Raw); $parent=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $id); if(!$parent) { Remove-Item -LiteralPath $pidFile -Force; Write-Warning 'Removed a stale Apache PID file'; exit 0 }; if($parent.Name -ine 'httpd.exe' -or $parent.ExecutablePath -ine $exe -or !$parent.CommandLine.Contains($config)) { throw 'Apache PID file did not match the XAMPP Apache process; no process was terminated' }; $targets=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'httpd.exe' -and $_.ExecutablePath -ieq $exe -and $_.CommandLine.Contains($config) }); foreach($target in ($targets | Where-Object { [int]$_.ProcessId -ne $id })) { Stop-Process -Id ([int]$target.ProcessId) -ErrorAction Stop }; Stop-Process -Id $id -ErrorAction Stop; Start-Sleep -Seconds 2; $remaining=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -ieq 'httpd.exe' -and $_.ExecutablePath -ieq $exe -and $_.CommandLine.Contains($config) }); if($remaining.Count -gt 0) { throw 'Verified XAMPP Apache parent/worker processes remain after shutdown' }; Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue; Write-Warning 'Apache is not installed as a Windows service; stopped only the verified XAMPP Apache PIDs after -k stop failed'"
+    if errorlevel 1 (
+        echo Apache stop failed; no unverified process was terminated.
+        set "FAILED=1"
+    )
+)
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; foreach($c in @(@{Port=9074;Exe='C:\xampp\php74\php-cgi.exe';Pid='C:\xampp\tmp\php74-fastcgi.pid'},@{Port=9085;Exe='C:\xampp\php85\php-cgi.exe';Pid='C:\xampp\tmp\php85-fastcgi.pid'})) { if(Test-Path -LiteralPath $c.Pid) { $id=[int](Get-Content -LiteralPath $c.Pid -Raw); $p=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $id); if($p -and $p.Name -ieq 'php-cgi.exe' -and $p.ExecutablePath -ieq $c.Exe -and $p.CommandLine.Contains('127.0.0.1:' + $c.Port)) { Stop-Process -Id $id -ErrorAction Stop; Wait-Process -Id $id -Timeout 5 -ErrorAction SilentlyContinue; Write-Host ('Stopped managed PHP FastCGI PID ' + $id + ' on port ' + $c.Port) } else { Write-Warning ('PID file did not match the expected PHP FastCGI process for port ' + $c.Port + '; no process was terminated') }; Remove-Item -LiteralPath $c.Pid -Force } else { Write-Host ('No managed PHP FastCGI PID file for port ' + $c.Port) } }"
+if errorlevel 1 (
+    echo A managed PHP FastCGI process could not be stopped safely.
+    set "FAILED=1"
+)
+
+if "%FAILED%"=="1" exit /b 1
+echo XAMPP stop commands completed.
+exit /b 0
+</code></pre></div>
+<p><code class="text-info">httpd.exe -k stop</code> is service-oriented. If Apache is not installed as a Windows service, <code class="text-info">AH00436: No installed service named "Apache2.4"</code> is expected. The fallback above targets only verified standalone XAMPP Apache processes. Never use <code class="text-info">taskkill /IM php-cgi.exe</code> or <code class="text-info">Stop-Process -Name php-cgi</code>; that could terminate PHP processes belonging to other applications.</p>
+<p>If the MySQL root account has a password, adapt shutdown to the local authentication policy. Do not hard-code credentials in scripts or source control. The script continues stopping other managed components after a MySQL error and returns a non-zero status if shutdown was incomplete.</p>
+</section>
+<section class="guide-section" aria-labelledby="11-hidden-launchers-and-windows-auto-start">
+<h2 id="11-hidden-launchers-and-windows-auto-start">11. Hidden launchers and Windows auto-start</h2>
+<p>Double-clicking a batch file can show its own Command Prompt window even when its child services are hidden. Use Windows Script Host (<code class="text-info">wscript.exe</code>) to launch the batch without a visible window.</p>
+<p>Save as <code class="text-info">C:\xampp\start-all-xampp-hidden.vbs</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">VBSCRIPT</span><pre><code class="language-vbscript">Set shell = CreateObject("WScript.Shell")
+shell.Run "cmd.exe /c ""C:\xampp\start-all-xampp.bat"" &gt; ""C:\xampp\tmp\start-all-xampp.log"" 2&gt;&amp;1", 0, False
+</code></pre></div>
+<p>Save as <code class="text-info">C:\xampp\stop-all-xampp-hidden.vbs</code>:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">VBSCRIPT</span><pre><code class="language-vbscript">Set shell = CreateObject("WScript.Shell")
+shell.Run "cmd.exe /c ""C:\xampp\stop-all-xampp.bat"" &gt; ""C:\xampp\tmp\stop-all-xampp.log"" 2&gt;&amp;1", 0, False
+</code></pre></div>
+<p>Start with <code class="text-info">wscript.exe C:\xampp\start-all-xampp-hidden.vbs</code>; stop with the corresponding stop wrapper. For diagnostics, run the <code class="text-info">.bat</code> directly in PowerShell or Command Prompt so warnings are visible. The hidden wrappers redirect batch output to logs.</p>
+<h3 id="start-automatically-at-user-logon">Start automatically at user logon</h3>
+<ol class="mb-4"><li>Open Task Scheduler and choose <strong>Create Task</strong>.</li><li>Under <strong>General</strong>, name it <code class="text-info">XAMPP Multi-PHP</code>. Enable <strong>Run with highest privileges</strong> only if required. Running as the normal interactive user keeps file permissions and logs predictable.</li><li>Add an <strong>At log on</strong> trigger for the intended user.</li><li>Add an action with Program <code class="text-info">wscript.exe</code> and arguments <code class="text-info">"C:\xampp\start-all-xampp-hidden.vbs"</code>.</li><li>Set the task to <strong>Do not start a new instance</strong> if it is already running.</li><li>Do not also auto-start Apache/MySQL in the Control Panel or install duplicate services.</li></ol>
+<p>Starting at machine boot before a user logs on requires extra review of task identity, file ACLs, database credentials, and logs. A user-logon trigger is simpler for a development workstation.</p>
+</section>
+<section class="guide-section" aria-labelledby="12-start-port-php-version-and-http-checks">
+<h2 id="12-start-port-php-version-and-http-checks">12. Start, port, PHP version, and HTTP checks</h2>
+<h3 id="12-1-validate-apache-syntax-and-virtual-hosts">12.1 Validate Apache syntax and virtual hosts</h3>
+<p>Run in PowerShell:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">&amp; C:\xampp\apache\bin\httpd.exe -t
+&amp; C:\xampp\apache\bin\httpd.exe -S
+</code></pre></div>
+<p>The first command should print:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">TEXT</span><pre><code class="language-text">Syntax OK
+</code></pre></div>
+<p>In <code class="text-info">-S</code> output, check that <code class="text-info">default.invalid</code> is the first/default host, <code class="text-info">localhost</code> is explicit, and every <code class="text-info">ServerName</code>/<code class="text-info">ServerAlias</code> maps to the intended port.</p>
+<h3 id="12-2-check-listening-ports-and-process-windows">12.2 Check listening ports and process windows</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">$ports = 80,443,3306,9074,9085
+Get-NetTCPConnection -State Listen |
+  Where-Object { $ports -contains $_.LocalPort } |
+  Sort-Object LocalPort |
+  Select-Object LocalAddress,LocalPort,OwningProcess
+</code></pre></div>
+<p>Inspect the matching process paths and command lines:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Get-CimInstance Win32_Process |
+  Where-Object {
+    $_.Name -in @('httpd.exe','php-cgi.exe','mysqld.exe') -and
+    $_.ExecutablePath -like 'C:\xampp\*'
+  } |
+  Select-Object Name,ProcessId,ExecutablePath,CommandLine
+
+Get-Process httpd,php-cgi,mysqld -ErrorAction SilentlyContinue |
+  Select-Object ProcessName,Id,MainWindowHandle
+</code></pre></div>
+<p><code class="text-info">MainWindowHandle</code> should be zero for service processes. This indicates no visible main window for those processes; use the <code class="text-info">.vbs</code> wrapper to hide the launcher window too.</p>
+<h3 id="12-3-probe-individual-ports">12.3 Probe individual ports</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Test-NetConnection 127.0.0.1 -Port 9074
+Test-NetConnection 127.0.0.1 -Port 9085
+Test-NetConnection 127.0.0.1 -Port 80
+Test-NetConnection 127.0.0.1 -Port 443
+Test-NetConnection 127.0.0.1 -Port 3306
+</code></pre></div>
+<p><code class="text-info">TcpTestSucceeded : True</code> confirms reachability only; it does not prove that a PHP host uses the intended version.</p>
+<h3 id="12-4-use-a-temporary-php-probe">12.4 Use a temporary PHP probe</h3>
+<p>Temporarily create <code class="text-info">fcgi-probe.php</code> in the relevant site's DocumentRoot:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">PHP</span><pre><code class="language-php">&lt;?php
+header('Content-Type: text/plain; charset=utf-8');
+echo PHP_VERSION, '|', PHP_SAPI, PHP_EOL;
+</code></pre></div>
+<p>Use <code class="text-info">curl.exe --resolve</code> to select the Host header and loopback IP:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">curl.exe --silent --show-error --resolve aibm.cot:80:127.0.0.1 `
+  http://aibm.cot/fcgi-probe.php
+
+curl.exe --silent --show-error --resolve s3s85.cot:80:127.0.0.1 `
+  http://s3s85.cot/fcgi-probe.php
+
+curl.exe --silent --show-error --resolve takenolizer.local:443:127.0.0.1 -k `
+  https://takenolizer.local/fcgi-probe.php
+</code></pre></div>
+<p>Expected output is <code class="text-info">7.4.33|cgi-fcgi</code> or <code class="text-info">8.5.13|cgi-fcgi</code>. <code class="text-info">--resolve</code> overrides DNS for that request. <code class="text-info">-k</code> is only for local self-signed certificate testing; do not disable certificate validation in production.</p>
+<p>Delete the probe file immediately after testing. Do not leave <code class="text-info">phpinfo()</code> exposed in a document root. To check the local phpMyAdmin and rejecting default vhost:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">curl.exe --silent --show-error --output NUL --write-out "HTTP=%{http_code}`n" `
+  --resolve localhost:80:127.0.0.1 http://localhost/phpmyadmin/
+
+curl.exe --silent --show-error --output NUL --write-out "HTTP=%{http_code}`n" `
+  --resolve default.invalid:80:127.0.0.1 http://default.invalid/
+</code></pre></div>
+<p>Expected: phpMyAdmin returns a local HTTP 200/login page; <code class="text-info">default.invalid</code> returns HTTP 403. Check HTTPS rejection with:</p>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">curl.exe -k --silent --show-error --output NUL --write-out "HTTP=%{http_code}`n" `
+  --resolve default.invalid:443:127.0.0.1 https://default.invalid/
+</code></pre></div>
+</section>
+<section class="guide-section" aria-labelledby="13-troubleshooting">
+<h2 id="13-troubleshooting">13. Troubleshooting</h2>
+<h3 id="ah00526-or-a-syntax-error"><code class="text-info">AH00526</code> or a syntax error</h3>
+<ol class="mb-4"><li>Run <code class="text-info">httpd.exe -t</code>.</li><li>Check the reported file and line for quotes, missing <code class="text-info">&lt;/Directory&gt;</code>/<code class="text-info">&lt;/VirtualHost&gt;</code>, invalid paths, or duplicate directives.</li><li>Do not restart until <code class="text-info">httpd.exe -t</code> and <code class="text-info">httpd.exe -S</code> complete successfully.</li></ol>
+<h3 id="http-503-connection-refused-or-proxy-errors">HTTP 503, connection refused, or proxy errors</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">Test-NetConnection 127.0.0.1 -Port 9074
+Test-NetConnection 127.0.0.1 -Port 9085
+Get-Content C:\xampp\tmp\php9074-fastcgi.err.log -Tail 50
+Get-Content C:\xampp\tmp\php9085-fastcgi.err.log -Tail 50
+Get-Content C:\xampp\apache\logs\error.log -Tail 80
+</code></pre></div>
+<ul class="mb-4"><li>If a listener is down, inspect that <code class="text-info">php-cgi.exe</code> startup, ini, and port conflict first.</li><li>Check that each vhost points at the intended <code class="text-info">9074</code> or <code class="text-info">9085</code> port.</li><li>If a port is already in use, inspect its PID and executable path. Do not blindly kill it.</li><li>Start the PHP FastCGI backends before Apache; the management script follows this order.</li></ul>
+<h3 id="no-input-file-specified"><code class="text-info">No input file specified</code></h3>
+<ul class="mb-4"><li>Confirm <code class="text-info">DocumentRoot</code> and <code class="text-info">&lt;Directory&gt;</code> use the same path.</li><li>Confirm <code class="text-info">SCRIPT_FILENAME</code> maps to the exact Windows path for that site.</li><li>Check the URL, file name, path separators, and file access.</li><li>Confirm the <code class="text-info">SetHandler</code> URL ends in <code class="text-info">/</code>.</li></ul>
+<h3 id="the-wrong-php-version-is-serving-a-site">The wrong PHP version is serving a site</h3>
+<ul class="mb-4"><li>Use <code class="text-info">curl --resolve</code> to ensure the request uses the expected hostname.</li><li>Inspect <code class="text-info">httpd.exe -S</code> to see which vhost matched.</li><li>Check the <code class="text-info">.php</code> handler and port inside that vhost.</li><li>Unmatched hosts use the first/default vhost. Deny the default host and define a separate explicit local vhost for <code class="text-info">localhost</code>.</li><li>Remove stale cPanel/LSAPI handler rules, Linux paths, or PHP <code class="text-info">php_value</code> blocks from project <code class="text-info">.htaccess</code> files only after preserving valid Apache rewrite/security rules.</li></ul>
+<h3 id="extension-warnings-or-missing-dlls">Extension warnings or missing DLLs</h3>
+<div class="cgs3-code-snippet guide-code mb-4"><span class="guide-code-label">POWERSHELL</span><pre><code class="language-powershell">&amp; C:\xampp\php74\php.exe --ini
+&amp; C:\xampp\php74\php.exe -m
+&amp; C:\xampp\php85\php.exe --ini
+&amp; C:\xampp\php85\php.exe -m
+</code></pre></div>
+<ul class="mb-4"><li>Make sure <code class="text-info">extension_dir</code> points to that version's own <code class="text-info">ext</code> directory.</li><li>Confirm the DLL exists, the extension directive is not duplicated, and architecture/compiler/build type match.</li><li>Inspect CLI warnings and the FastCGI stderr logs. Never reuse an extension DLL from a different PHP build.</li></ul>
+<h3 id="phpmyadmin-returns-http-403">phpMyAdmin returns HTTP 403</h3>
+<ul class="mb-4"><li>Check the <code class="text-info">/phpmyadmin</code> Alias and <code class="text-info">Require local</code> directory block in <code class="text-info">httpd-xampp.conf</code>.</li><li>Add an explicit <code class="text-info">ServerName localhost</code> vhost. Keep <code class="text-info">default.invalid</code> deny-all for unmatched hosts.</li><li>Use <code class="text-info">curl.exe --resolve localhost:80:127.0.0.1 http://localhost/phpmyadmin/</code> to verify the loopback route.</li></ul>
+<h3 id="httpd-exe--k-stop-says-no-service-is-installed"><code class="text-info">httpd.exe -k stop</code> says no service is installed</h3>
+<p>If Apache was not installed as a Windows service, <code class="text-info">AH00436</code> is expected. Use the XAMPP Control Panel or a verified standalone process manager. If a process remains, compare <code class="text-info">C:\xampp\apache\logs\httpd.pid</code> with the actual executable and config path. Never terminate an unverified process based only on a stale PID file.</p>
+</section>
+<section class="guide-section" aria-labelledby="14-rules-for-htaccess">
+<h2 id="14-rules-for-htaccess">14. Rules for <code class="text-info">.htaccess</code></h2>
+<ul class="mb-4"><li>Keep Apache rewrites, access controls, headers, and cache rules in <code class="text-info">.htaccess</code> only when the vhost's <code class="text-info">AllowOverride</code> permits them.</li><li><code class="text-info">php_value</code> and <code class="text-info">php_flag</code> are commonly used with Apache <code class="text-info">mod_php</code>; they are not reliable FastCGI ini overrides and may cause “Invalid command” errors. Put PHP settings in <code class="text-info">C:\xampp\php74\php.ini</code> or <code class="text-info">C:\xampp\php85\php.ini</code>.</li><li>cPanel/LSAPI handlers such as <code class="text-info">AddHandler application/x-httpd-ea-php...</code> are not XAMPP Windows FastCGI handlers.</li><li>Do not use Linux paths such as <code class="text-info">/opt/alt/php...</code> or <code class="text-info">/var/lib/php...</code> in Windows configuration.</li><li>Inspect rules before removing stale directives. Do not empty an entire <code class="text-info">.htaccess</code> file without preserving valid rewrite and security rules.</li></ul>
+</section>
+<section class="guide-section" aria-labelledby="15-release-checklist">
+<h2 id="15-release-checklist">15. Release checklist</h2>
+<ul class="mb-4"><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>XAMPP, Apache, and PHP binaries came from official sources; versions, architectures, and runtimes match.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>PHP 7.4 is isolated to loopback-only legacy development and is not internet-exposed.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">php74</code> and <code class="text-info">php85</code> have separate directories, <code class="text-info">php.ini</code>, extensions, temp folders, and logs.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">mod_proxy</code> and <code class="text-info">mod_proxy_fcgi</code> are active; <code class="text-info">httpd.exe -t</code> prints <code class="text-info">Syntax OK</code>.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">httpd.exe -S</code> shows the rejecting default, explicit localhost, and project vhosts.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>PHP 7.4 and PHP 8.5 bind only to <code class="text-info">127.0.0.1:9074</code> and <code class="text-info">127.0.0.1:9085</code>.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>Each PHP vhost has a matching DocumentRoot, <code class="text-info">SCRIPT_FILENAME</code>, and FastCGI port.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span><code class="text-info">localhost/phpmyadmin</code> remains local-only; <code class="text-info">default.invalid</code> returns HTTP/HTTPS 403.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>Temporary probes return the expected <code class="text-info">PHP_VERSION|cgi-fcgi</code> and are removed.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>Start/stop scripts have been tested; port, process, and PID-file states are verified.</li><li class="guide-task"><span class="guide-task-box" aria-hidden="true">&nbsp;</span>Apache/MySQL are not started simultaneously by the Control Panel, a service, and the custom scripts.</li></ul>
+</section>
+<section class="guide-section" aria-labelledby="official-references">
+<h2 id="official-references">Official references</h2>
+<ul class="mb-4"><li><a href="https://www.apachefriends.org/download.html" target="_blank" rel="noopener noreferrer">Apache Friends — XAMPP download</a></li><li><a href="https://www.apachefriends.org/faq_windows.html" target="_blank" rel="noopener noreferrer">Apache Friends — Windows FAQ, start/stop, and security</a></li><li><a href="https://windows.php.net/download/" target="_blank" rel="noopener noreferrer">PHP — Windows downloads</a></li><li><a href="https://windows.php.net/downloads/releases/archives/" target="_blank" rel="noopener noreferrer">PHP — Windows release archive</a></li><li><a href="https://www.php.net/manual/en/install.windows.manual.php" target="_blank" rel="noopener noreferrer">PHP manual — Windows binaries, TS/NTS, and Visual C++ runtime</a></li><li><a href="https://www.php.net/manual/en/configuration.file.php" target="_blank" rel="noopener noreferrer">PHP manual — <code class="text-info">php.ini</code> search order</a></li><li><a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">PHP — supported branches</a></li><li><a href="https://www.php.net/eol.php" target="_blank" rel="noopener noreferrer">PHP — unsupported/end-of-life branches</a></li><li><a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy.html" target="_blank" rel="noopener noreferrer">Apache 2.4 — <code class="text-info">mod_proxy</code></a></li><li><a href="https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html" target="_blank" rel="noopener noreferrer">Apache 2.4 — <code class="text-info">mod_proxy_fcgi</code> and <code class="text-info">ProxyFCGISetEnvIf</code></a></li><li><a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html" target="_blank" rel="noopener noreferrer">Apache 2.4 — name-based virtual hosts</a></li><li><a href="https://curl.se/docs/caextract.html" target="_blank" rel="noopener noreferrer">curl — official CA bundle</a></li></ul>
+<blockquote class="cgs3-callout guide-callout"><p>Official pages and available binaries change. Recheck support status and checksums when repeating these steps. The archived PHP 7.4 branch is not a supported production runtime.</p></blockquote>
+</section></article>
+      </div>
+    </section>
+  </main>
+  <footer class="cgs3-footer guide-footer">
+    <div class="guide-container text-center">
+      <a class="cgs3-brand d-inline-flex" href="index.html"><img src="assets/img/speedlink3-logo.png" alt="Speedlink3 AI Technologies" width="150" height="48" loading="lazy"><span>XAMPP Multi-PHP Setup 2026</span></a>
+      <p class="text-muted small mt-3">A practical local-development tutorial by Speedlink3 AI Technologies.</p>
+      <p class="text-white small"><strong>Speedlink3 AI Technologies | Google Search AI | Gemini | GitHub Copilot | GitHub</strong></p>
+      <nav class="guide-footer-links" aria-label="Related guides">
+        <a href="index.html">Tutorial portal</a><a href="s3server-en.html" hreflang="en">English</a><a href="s3server-bn.html" hreflang="bn-BD">বাংলা</a><a href="s3server-en.md" download>Markdown source</a><a href="LICENSE">MIT License</a>
+      </nav>
+      <div class="cgs3-credits-banner guide-credits">&copy; 2026 Speedlink3 AI Technologies &middot; MIT License &middot; Apache 2.4 &middot; PHP FastCGI</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

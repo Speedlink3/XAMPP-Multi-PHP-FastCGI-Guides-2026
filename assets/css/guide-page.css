@@ -1,0 +1,271 @@
+:root {
+  overflow-x: clip;
+}
+
+.guide-container {
+  width: min(1200px, calc(100% - 36px));
+  margin-inline: auto;
+}
+
+.guide-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+}
+
+.guide-nav {
+  gap: 16px;
+}
+
+.guide-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.guide-page-heading {
+  background: rgba(17, 24, 39, .42);
+  border-bottom: 1px solid var(--cgs3-surface-border);
+  padding: 44px 0 52px;
+}
+
+.guide-page-heading h1 {
+  margin-bottom: 14px;
+  max-width: 1000px;
+}
+
+.guide-page-heading .hero-subtitle {
+  max-width: 880px;
+  margin-bottom: 18px;
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--cgs3-text-dim);
+  font-size: .88rem;
+}
+
+.guide-meta span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--cgs3-surface-border);
+  border-radius: 999px;
+  background: rgba(17, 24, 39, .72);
+}
+
+.guide-layout {
+  padding-top: 20px;
+  padding-bottom: 56px;
+}
+
+.guide-sidebar {
+  border-right: 1px solid var(--cgs3-surface-border);
+}
+
+.guide-sidebar .doc-sidebar-title {
+  padding-top: 4px;
+}
+
+.guide-toc-link {
+  overflow-wrap: anywhere;
+}
+
+.guide-toc-h3 a {
+  padding-left: 28px;
+  font-size: .86rem;
+}
+
+.guide-content {
+  min-width: 0;
+  color: var(--cgs3-text-muted);
+  line-height: 1.75;
+}
+
+.guide-content > p:first-child {
+  font-size: 1.05rem;
+}
+
+.guide-content h2 {
+  color: var(--cgs3-text-main);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  line-height: 1.3;
+  margin: 0 0 16px;
+  scroll-margin-top: 92px;
+}
+
+.guide-content h3 {
+  color: var(--cgs3-text-main);
+  font-size: 1.22rem;
+  line-height: 1.4;
+  margin: 30px 0 12px;
+  scroll-margin-top: 92px;
+}
+
+.guide-content h4,
+.guide-content h5,
+.guide-content h6 {
+  color: var(--cgs3-text-main);
+  margin: 24px 0 10px;
+  scroll-margin-top: 92px;
+}
+
+.guide-content .guide-section {
+  margin-bottom: 42px;
+}
+
+.guide-content p {
+  overflow-wrap: anywhere;
+}
+
+.guide-content li {
+  margin: 6px 0;
+}
+
+.guide-content ul,
+.guide-content ol {
+  padding-left: 1.5rem;
+  margin: 12px 0 20px;
+}
+
+.guide-content blockquote.guide-callout {
+  margin: 20px 0;
+}
+
+.guide-content blockquote.guide-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-content code {
+  color: #7dd3fc;
+  overflow-wrap: anywhere;
+}
+
+.guide-content pre {
+  margin: 0;
+  white-space: pre;
+}
+
+.guide-code {
+  padding: 0;
+}
+
+.guide-code-label {
+  display: block;
+  padding: 8px 14px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, .035);
+  border-bottom: 1px solid var(--cgs3-surface-border);
+  font: 700 .72rem/1.4 var(--cgs3-font-sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.guide-code pre {
+  padding: 16px 18px;
+  overflow: auto;
+  color: #e2e8f0;
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+.guide-content .cgs3-table-wrapper {
+  margin: 20px 0 26px;
+}
+
+.guide-table-cell code {
+  white-space: nowrap;
+}
+
+.guide-task {
+  list-style: none;
+  margin-left: -1.5rem !important;
+}
+
+.guide-task-box {
+  display: inline-grid;
+  width: 1.15em;
+  height: 1.15em;
+  place-items: center;
+  margin-right: .4em;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  border-radius: 3px;
+  font-size: .82em;
+  line-height: 1;
+}
+
+.guide-footer {
+  margin-top: 0;
+}
+
+.guide-footer .guide-container {
+  padding-top: 22px;
+}
+
+.guide-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 18px 0;
+}
+
+.guide-footer-links a {
+  color: var(--cgs3-text-muted);
+  text-decoration: none;
+}
+
+.guide-footer-links a:hover {
+  color: var(--cgs3-primary);
+}
+
+.guide-credits {
+  margin-top: 24px;
+}
+
+@media (max-width: 991.98px) {
+  .guide-layout .doc-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--cgs3-surface-border);
+    padding: 0 0 16px;
+  }
+
+  .guide-sidebar .doc-nav-list {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .guide-sidebar .doc-nav-item {
+    flex: 0 0 auto;
+    max-width: 260px;
+  }
+
+  .guide-toc-h3 {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .guide-container {
+    width: min(100% - 28px, 600px);
+  }
+
+  .guide-nav {
+    gap: 8px;
+  }
+
+  .guide-page-heading {
+    padding: 32px 0 38px;
+  }
+
+  .guide-content .cgs3-table {
+    min-width: 560px;
+  }
+}
